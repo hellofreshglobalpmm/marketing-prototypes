@@ -9234,7 +9234,7 @@ function submitBPForm(channelId) {
 // ─── AI SETTINGS ────────────────────────────────────────────────────
 
 function getAIKey() {
-  return localStorage.getItem('geminiApiKey') || '';
+  return localStorage.getItem('claudeApiKey') || '';
 }
 
 function hasAIKey() {
@@ -9254,9 +9254,9 @@ function closeAISettings() {
 function saveAIKey() {
   const key = document.getElementById('aiKeyInput').value.trim();
   if (key) {
-    localStorage.setItem('geminiApiKey', key);
+    localStorage.setItem('claudeApiKey', key);
   } else {
-    localStorage.removeItem('geminiApiKey');
+    localStorage.removeItem('claudeApiKey');
   }
   updateAISettingsStatus();
   closeAISettings();
@@ -9275,25 +9275,28 @@ function updateAISettingsStatus() {
 
 async function callClaude(systemPrompt, userMessage, imageData) {
   const key = getAIKey();
-  if (!key) throw new Error('No API key configured. Go to AI Settings to add your Google Gemini API key.');
+  if (!key) throw new Error('No API key configured. Go to AI Settings to add your Anthropic API key.');
 
-  const parts = [];
+  const content = [];
   if (imageData) {
-    parts.push({ inline_data: { mime_type: imageData.mimeType, data: imageData.base64 } });
+    content.push({ type: 'image', source: { type: 'base64', media_type: imageData.mimeType, data: imageData.base64 } });
   }
-  parts.push({ text: userMessage });
+  content.push({ type: 'text', text: userMessage });
 
-  const resp = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key=${key}`, {
+  const resp = await fetch('https://api.anthropic.com/v1/messages', {
     method: 'POST',
-    headers: { 'Content-Type': 'application/json' },
+    headers: {
+      'Content-Type': 'application/json',
+      'x-api-key': key,
+      'anthropic-version': '2023-06-01',
+      'anthropic-dangerous-direct-browser-access': 'true'
+    },
     body: JSON.stringify({
-      system_instruction: { parts: [{ text: systemPrompt }] },
-      contents: [{ parts }],
-      generationConfig: {
-        maxOutputTokens: 4096,
-        temperature: 0.3,
-        responseMimeType: 'application/json'
-      }
+      model: 'claude-sonnet-4-6',
+      max_tokens: 4096,
+      temperature: 0.3,
+      system: systemPrompt,
+      messages: [{ role: 'user', content }]
     })
   });
 
@@ -9303,13 +9306,7 @@ async function callClaude(systemPrompt, userMessage, imageData) {
   }
 
   const data = await resp.json();
-  const responseParts = data.candidates[0].content.parts || [];
-  const textParts = responseParts.filter(p => p.text && !p.thought).map(p => p.text);
-  if (textParts.length === 0) {
-    const allText = responseParts.map(p => p.text).filter(Boolean);
-    return allText[allText.length - 1] || '';
-  }
-  return textParts.join('\n');
+  return data.content.filter(b => b.type === 'text').map(b => b.text).join('\n');
 }
 
 // ─── ASK ADVISOR (CHAT-BASED BEST PRACTICES Q&A) ──────────────────
@@ -9326,7 +9323,7 @@ function renderAskAdvisor() {
   html += `<div class="advisor-chat-header">
     <h3>Ask Advisor</h3>
     <p>Ask questions about your campaign plans and get answers grounded in your team's best practices. Try: "I want to run a flash sale on paid social next week, will that work?"</p>
-    ${noKey ? '<div class="ai-no-key-warning">You need to configure your Google Gemini API key before using AI features.<button onclick="openAISettings()">Configure API Key</button></div>' : ''}
+    ${noKey ? '<div class="ai-no-key-warning">You need to configure your Anthropic API key before using AI features.<button onclick="openAISettings()">Configure API Key</button></div>' : ''}
     ${bpCount > 0 ? `<span class="advisor-bp-count">${bpCount} best practices loaded as context</span>` : '<span class="advisor-bp-count" style="background:#FEF2F2;color:#991B1B;">No best practices stored yet. Extract some first for better answers.</span>'}
   </div>`;
 
@@ -9407,7 +9404,7 @@ async function sendAdvisorMessage() {
 
 function safeParseJSON(raw) {
   let cleaned = raw.trim();
-  // Strip markdown code fences if Gemini wrapped the response
+  // Strip markdown code fences if the model wrapped the response
   cleaned = cleaned.replace(/^```(?:json)?\s*\n?/i, '').replace(/\n?```\s*$/, '');
   cleaned = cleaned.trim();
   try {
@@ -9787,7 +9784,7 @@ function renderAskEI() {
   html += `<div class="advisor-chat-header">
     <h3>Ask the EI</h3>
     <p>Ask questions about the Efficient Inspired target audience. Grounded in the full "Behind the Screen" research deck. Try: "Will a flash sale resonate with EIs?" or "What media channels should I prioritize for this campaign?"</p>
-    ${noKey ? '<div class="ai-no-key-warning">You need to configure your Google Gemini API key before using AI features.<button onclick="openAISettings()">Configure API Key</button></div>' : ''}
+    ${noKey ? '<div class="ai-no-key-warning">You need to configure your Anthropic API key before using AI features.<button onclick="openAISettings()">Configure API Key</button></div>' : ''}
     <span class="advisor-bp-count">EI research data loaded (105 pages)</span>
   </div>`;
 
@@ -9917,10 +9914,10 @@ Respond in this exact JSON format:
 <div class="ai-settings-overlay" id="aiSettingsOverlay">
   <div class="ai-settings-modal">
     <h3>AI Settings</h3>
-    <p>Enter your Google Gemini API key to enable AI-powered features (Extract Learnings and Audit Plan). Your key is stored locally in your browser only. Get a free key at <a href="https://aistudio.google.com/apikey" target="_blank" style="color:var(--brand-green);">Google AI Studio</a>.</p>
+    <p>Enter your Anthropic API key to enable AI-powered features (Extract Learnings and Audit Plan). Your key is stored locally in your browser only. Get a key at <a href="https://console.anthropic.com/settings/keys" target="_blank" style="color:var(--brand-green);">Anthropic Console</a>.</p>
     <div class="ai-settings-status not-connected" id="aiSettingsStatusEl">No API key configured</div>
-    <label>Google Gemini API Key</label>
-    <input type="password" id="aiKeyInput" placeholder="AIza...">
+    <label>Anthropic API Key</label>
+    <input type="password" id="aiKeyInput" placeholder="sk-ant-...">
     <div class="ai-settings-actions">
       <button class="bp-cancel-btn" onclick="closeAISettings()">Cancel</button>
       <button class="bp-save-btn" onclick="saveAIKey()">Save</button>
