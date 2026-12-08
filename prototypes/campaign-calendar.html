@@ -9234,7 +9234,7 @@ function submitBPForm(channelId) {
 // ─── AI SETTINGS ────────────────────────────────────────────────────
 
 function getAIKey() {
-  return localStorage.getItem('claudeApiKey') || '';
+  return localStorage.getItem('geminiApiKey') || '';
 }
 
 function hasAIKey() {
@@ -9254,9 +9254,9 @@ function closeAISettings() {
 function saveAIKey() {
   const key = document.getElementById('aiKeyInput').value.trim();
   if (key) {
-    localStorage.setItem('claudeApiKey', key);
+    localStorage.setItem('geminiApiKey', key);
   } else {
-    localStorage.removeItem('claudeApiKey');
+    localStorage.removeItem('geminiApiKey');
   }
   updateAISettingsStatus();
   closeAISettings();
@@ -9273,30 +9273,26 @@ function updateAISettingsStatus() {
   }
 }
 
-async function callClaude(systemPrompt, userMessage, imageData) {
+async function callGemini(systemPrompt, userMessage, imageData) {
   const key = getAIKey();
-  if (!key) throw new Error('No API key configured. Go to AI Settings to add your Anthropic API key.');
+  if (!key) throw new Error('No API key configured. Go to AI Settings to add your Google Gemini API key.');
 
-  const content = [];
+  const parts = [];
   if (imageData) {
-    content.push({ type: 'image', source: { type: 'base64', media_type: imageData.mimeType, data: imageData.base64 } });
+    parts.push({ inlineData: { mimeType: imageData.mimeType, data: imageData.base64 } });
   }
-  content.push({ type: 'text', text: userMessage });
+  parts.push({ text: userMessage });
 
-  const resp = await fetch('https://api.anthropic.com/v1/messages', {
+  const resp = await fetch('https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent', {
     method: 'POST',
     headers: {
       'Content-Type': 'application/json',
-      'x-api-key': key,
-      'anthropic-version': '2023-06-01',
-      'anthropic-dangerous-direct-browser-access': 'true'
+      'x-goog-api-key': key
     },
     body: JSON.stringify({
-      model: 'claude-sonnet-4-6',
-      max_tokens: 4096,
-      temperature: 0.3,
-      system: systemPrompt,
-      messages: [{ role: 'user', content }]
+      systemInstruction: { parts: [{ text: systemPrompt }] },
+      contents: [{ role: 'user', parts }],
+      generationConfig: { temperature: 0.3, maxOutputTokens: 4096, responseMimeType: 'application/json' }
     })
   });
 
@@ -9306,7 +9302,7 @@ async function callClaude(systemPrompt, userMessage, imageData) {
   }
 
   const data = await resp.json();
-  return data.content.filter(b => b.type === 'text').map(b => b.text).join('\n');
+  return (data.candidates?.[0]?.content?.parts || []).map(p => p.text || '').join('\n');
 }
 
 // ─── ASK ADVISOR (CHAT-BASED BEST PRACTICES Q&A) ──────────────────
@@ -9323,7 +9319,7 @@ function renderAskAdvisor() {
   html += `<div class="advisor-chat-header">
     <h3>Ask Advisor</h3>
     <p>Ask questions about your campaign plans and get answers grounded in your team's best practices. Try: "I want to run a flash sale on paid social next week, will that work?"</p>
-    ${noKey ? '<div class="ai-no-key-warning">You need to configure your Anthropic API key before using AI features.<button onclick="openAISettings()">Configure API Key</button></div>' : ''}
+    ${noKey ? '<div class="ai-no-key-warning">You need to configure your Google Gemini API key before using AI features.<button onclick="openAISettings()">Configure API Key</button></div>' : ''}
     ${bpCount > 0 ? `<span class="advisor-bp-count">${bpCount} best practices loaded as context</span>` : '<span class="advisor-bp-count" style="background:#FEF2F2;color:#991B1B;">No best practices stored yet. Extract some first for better answers.</span>'}
   </div>`;
 
@@ -9465,7 +9461,7 @@ Respond in this exact JSON format:
   "suggestion": "Optional: what they should do instead or additionally (1 sentence, or null if not needed)"
 }`;
 
-  const response = await callClaude(systemPrompt, question);
+  const response = await callGemini(systemPrompt, question);
   const parsed = safeParseJSON(response);
 
   let html = '';
@@ -9784,7 +9780,7 @@ function renderAskEI() {
   html += `<div class="advisor-chat-header">
     <h3>Ask the EI</h3>
     <p>Ask questions about the Efficient Inspired target audience. Grounded in the full "Behind the Screen" research deck. Try: "Will a flash sale resonate with EIs?" or "What media channels should I prioritize for this campaign?"</p>
-    ${noKey ? '<div class="ai-no-key-warning">You need to configure your Anthropic API key before using AI features.<button onclick="openAISettings()">Configure API Key</button></div>' : ''}
+    ${noKey ? '<div class="ai-no-key-warning">You need to configure your Google Gemini API key before using AI features.<button onclick="openAISettings()">Configure API Key</button></div>' : ''}
     <span class="advisor-bp-count">EI research data loaded (105 pages)</span>
   </div>`;
 
@@ -9894,7 +9890,7 @@ Respond in this exact JSON format:
   "recommendation": "What to do or adjust to better reach the EI (1-2 sentences, or null if not needed)"
 }`;
 
-  const response = await callClaude(systemPrompt, question);
+  const response = await callGemini(systemPrompt, question);
   const parsed = safeParseJSON(response);
 
   let html = '';
@@ -9914,10 +9910,10 @@ Respond in this exact JSON format:
 <div class="ai-settings-overlay" id="aiSettingsOverlay">
   <div class="ai-settings-modal">
     <h3>AI Settings</h3>
-    <p>Enter your Anthropic API key to enable AI-powered features (Extract Learnings and Audit Plan). Your key is stored locally in your browser only. Get a key at <a href="https://console.anthropic.com/settings/keys" target="_blank" style="color:var(--brand-green);">Anthropic Console</a>.</p>
+    <p>Enter your Google Gemini API key to enable AI-powered features (Extract Learnings, Audit Plan and Ask the EI). Your key is stored locally in your browser only. Get a key at <a href="https://aistudio.google.com/app/apikey" target="_blank" style="color:var(--brand-green);">Google AI Studio</a>.</p>
     <div class="ai-settings-status not-connected" id="aiSettingsStatusEl">No API key configured</div>
-    <label>Anthropic API Key</label>
-    <input type="password" id="aiKeyInput" placeholder="sk-ant-...">
+    <label>Google Gemini API Key</label>
+    <input type="password" id="aiKeyInput" placeholder="AIza...">
     <div class="ai-settings-actions">
       <button class="bp-cancel-btn" onclick="closeAISettings()">Cancel</button>
       <button class="bp-save-btn" onclick="saveAIKey()">Save</button>
