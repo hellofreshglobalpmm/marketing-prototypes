@@ -1371,29 +1371,79 @@ body {
 }
 
 .bp-container {
-  max-width: 1000px;
+  max-width: 1200px;
 }
 
-.bp-channel-card {
+.bp-layout {
+  display: grid;
+  grid-template-columns: 300px 1fr;
+  gap: 24px;
+  align-items: start;
+}
+
+.bp-channel-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 10px;
+}
+
+.bp-channel-tile {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px 10px;
+  padding: 12px 14px;
+  background: white;
+  border: 1.5px solid var(--border);
+  border-radius: var(--radius-sm);
+  cursor: pointer;
+  text-align: left;
+  font-family: inherit;
+  transition: border-color 0.15s, box-shadow 0.15s;
+}
+
+.bp-channel-tile:hover { border-color: var(--text-tertiary); }
+
+.bp-channel-tile.active {
+  border-color: var(--text-primary);
+  box-shadow: var(--shadow-card);
+}
+
+.bp-channel-tile .bp-channel-name {
+  font-size: 14px;
+}
+
+.bp-tile-meta {
+  width: 100%;
+  padding-left: 22px;
+  font-size: 11px;
+  color: var(--text-tertiary);
+}
+
+.bp-pane {
   background: white;
   border: 1px solid var(--border);
   border-radius: var(--radius);
-  box-shadow: var(--shadow-sm);
-  margin-bottom: 16px;
-  overflow: hidden;
+  box-shadow: var(--shadow-card);
+  padding: 20px 24px;
+  min-width: 0;
 }
 
-.bp-channel-header {
+.bp-pane-header {
   display: flex;
   align-items: center;
   gap: 12px;
-  padding: 16px 20px;
-  cursor: pointer;
-  transition: background 0.12s;
+  padding-bottom: 14px;
+  margin-bottom: 16px;
+  border-bottom: 1px solid var(--border-light);
 }
 
-.bp-channel-header:hover {
-  background: var(--bg-cream);
+.bp-pane-header .bp-channel-name {
+  font-size: 16px;
+}
+
+@media (max-width: 900px) {
+  .bp-layout { grid-template-columns: 1fr; }
 }
 
 .bp-channel-dot {
@@ -1418,26 +1468,6 @@ body {
   background: var(--border-light);
   border-radius: 10px;
   color: var(--text-tertiary);
-}
-
-.bp-chevron {
-  font-size: 12px;
-  color: var(--text-tertiary);
-  transition: transform 0.2s;
-}
-
-.bp-chevron.expanded {
-  transform: rotate(180deg);
-}
-
-.bp-channel-body {
-  border-top: 1px solid var(--border-light);
-  padding: 16px 20px;
-  display: none;
-}
-
-.bp-channel-body.open {
-  display: block;
 }
 
 .bp-entries {
@@ -3214,86 +3244,6 @@ body {
   display: block;
 }
 
-.markets-view-selector {
-  margin-bottom: 24px;
-}
-
-.markets-view-selector label {
-  font-size: 12px;
-  font-weight: 600;
-  color: var(--text-secondary);
-  margin-right: 8px;
-}
-
-.markets-view-selector select {
-  padding: 9px 14px;
-  border: 1.5px solid var(--border);
-  border-radius: var(--radius-sm);
-  font-size: 14px;
-  font-weight: 600;
-  font-family: var(--font-body);
-  background: white;
-  cursor: pointer;
-  box-shadow: var(--shadow-sm);
-  min-width: 120px;
-}
-
-.markets-view-selector select:focus {
-  outline: none;
-  border-color: var(--brand-green);
-}
-
-.markets-release-card {
-  background: white;
-  border: 1px solid var(--border);
-  border-radius: var(--radius);
-  box-shadow: var(--shadow-card);
-  margin-bottom: 20px;
-  overflow: hidden;
-}
-
-.markets-release-card-header {
-  padding: 16px 20px;
-  border-bottom: 1px solid var(--border-light);
-  display: flex;
-  align-items: center;
-  gap: 12px;
-}
-
-.markets-release-card-header .release-icon {
-  width: 32px;
-  height: 32px;
-  background: var(--brand-green-light);
-  border-radius: 8px;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-}
-
-.markets-release-card-header .release-icon .diamond {
-  width: 10px;
-  height: 10px;
-  background: var(--brand-green);
-  transform: rotate(45deg);
-}
-
-.markets-release-card-header .release-name {
-  font-family: var(--font-headline);
-  font-size: 15px;
-  font-weight: 700;
-  color: var(--text-primary);
-}
-
-.markets-release-card-header .release-date {
-  font-size: 12px;
-  color: var(--text-secondary);
-  margin-left: auto;
-  padding: 3px 10px;
-  background: var(--brand-green-light);
-  border-radius: 10px;
-  font-weight: 600;
-}
-
 .markets-entry-list {
   padding: 16px 20px;
 }
@@ -3346,19 +3296,7 @@ body {
   font-style: italic;
 }
 
-.markets-comparison-section {
-  margin-top: 32px;
-}
-
-.markets-comparison-section h3 {
-  font-family: var(--font-headline);
-  font-size: 16px;
-  font-weight: 700;
-  color: var(--text-primary);
-  margin-bottom: 16px;
-}
-
-.markets-comparison-card {
+.markets-matrix-card {
   background: white;
   border: 1px solid var(--border);
   border-radius: var(--radius);
@@ -3366,84 +3304,87 @@ body {
   overflow-x: auto;
 }
 
-.markets-comparison-table {
+.markets-matrix {
   width: 100%;
   border-collapse: collapse;
   min-width: 600px;
 }
 
-.markets-comparison-table th,
-.markets-comparison-table td {
-  padding: 10px 12px;
+.markets-matrix th,
+.markets-matrix td {
+  padding: 12px;
   text-align: center;
   border: 1px solid var(--border-light);
-  font-size: 12px;
+  font-size: 13px;
 }
 
-.markets-comparison-table th {
+.markets-matrix thead th {
+  font-size: 12px;
   font-weight: 600;
   color: var(--text-secondary);
-  background: white;
-  position: sticky;
-  top: 0;
-  z-index: 2;
 }
 
-.markets-comparison-table th:first-child {
-  text-align: left;
-  min-width: 180px;
-  padding-left: 16px;
+.markets-matrix-poc {
+  display: block;
+  font-size: 10px;
+  font-weight: 400;
+  color: var(--text-tertiary);
+  margin-top: 2px;
 }
 
-.markets-comparison-table td:first-child {
+.markets-matrix-init {
   text-align: left;
   padding-left: 16px;
   font-weight: 600;
   color: var(--text-primary);
+  white-space: nowrap;
 }
 
-.markets-comparison-table td:first-child .comp-release-date {
-  font-size: 10px;
-  font-weight: 400;
-  color: var(--text-tertiary);
-  display: block;
-  margin-top: 2px;
+.markets-matrix-init .nav-dot {
+  display: inline-block;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  margin-right: 8px;
 }
 
-.markets-cell {
+.markets-matrix-cell {
   cursor: pointer;
+  color: var(--text-tertiary);
+  font-weight: 600;
   transition: background 0.15s;
 }
 
-.markets-cell:hover {
+.markets-matrix-cell.has-campaigns {
+  color: var(--brand-green);
   background: var(--brand-green-light);
 }
 
-.markets-cell-indicator {
-  display: inline-flex;
-  align-items: center;
-  gap: 5px;
+.markets-matrix-cell:hover {
+  background: var(--brand-lime-light);
 }
 
-.markets-dot {
-  width: 10px;
-  height: 10px;
-  border-radius: 50%;
-  display: inline-block;
+.markets-matrix-cell.selected {
+  outline: 2px solid var(--brand-green);
+  outline-offset: -2px;
 }
 
-.markets-dot.has-campaigns {
-  background: var(--brand-green);
+.markets-detail-card {
+  margin-top: 24px;
+  background: white;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow-card);
+  overflow: hidden;
 }
 
-.markets-dot.no-campaigns {
-  background: var(--border);
-}
-
-.markets-cell-count {
-  font-size: 11px;
-  font-weight: 600;
-  color: var(--text-secondary);
+.markets-detail-header {
+  padding: 16px 20px;
+  border-bottom: 1px solid var(--border-light);
+  font-family: var(--font-headline);
+  font-size: 15px;
+  font-weight: 700;
+  color: var(--text-primary);
 }
 
 
@@ -3718,6 +3659,32 @@ body {
 
 .campaign-page { display: none; }
 .campaign-page.active { display: block; }
+
+.campaign-overview {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+  gap: 16px;
+}
+.campaign-card {
+  text-align: left;
+  background: var(--white);
+  border: 1px solid var(--border);
+  border-top: 4px solid var(--brand-green);
+  border-radius: var(--radius);
+  padding: 18px;
+  cursor: pointer;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  font: inherit;
+  color: var(--text-primary);
+  transition: box-shadow 0.15s, transform 0.15s;
+}
+.campaign-card:hover { box-shadow: var(--shadow-card); transform: translateY(-1px); }
+.campaign-card-name { font-family: var(--font-headline); font-size: 16px; font-weight: 700; }
+.campaign-card-goal { font-size: 13px; color: var(--text-secondary); }
+.campaign-card-meta { font-size: 12px; color: var(--text-tertiary); }
+.campaign-card-stats { display: flex; gap: 12px; font-size: 12px; font-weight: 500; color: var(--text-secondary); }
 
 .campaign-hero {
   background: var(--white);
@@ -5421,19 +5388,6 @@ function toggleReleaseSection(releaseId) {
   }
 }
 
-function toggleMarketsRelease(releaseId) {
-  const body = document.getElementById('marketsBody-' + releaseId);
-  const chevron = document.getElementById('marketsChevron-' + releaseId);
-  if (!body) return;
-  if (body.style.display === 'none') {
-    body.style.display = '';
-    chevron.style.transform = 'rotate(180deg)';
-  } else {
-    body.style.display = 'none';
-    chevron.style.transform = '';
-  }
-}
-
 function setView(view) {
   currentView = view;
   sessionStorage.setItem('pmmHubView', view);
@@ -6904,16 +6858,33 @@ function toggleLeadershipDetail(initId) {
 // MARKETS VIEW
 let selectedMarketView = null;
 
+const MARKET_POCS = {
+  'US': 'Marina Kramer',
+  'UK': 'Kieran Enright',
+  'DE': 'Marina Kramer',
+  'AU': 'Marina Zinakova',
+  'CA': 'Marina Kramer',
+  'NL': 'Smriti Srivastava',
+  'SE': 'Marina Zinakova',
+  'DK': 'Marina Zinakova',
+  'NO': 'Marina Zinakova',
+  'BE': 'Smriti Srivastava',
+  'AT': 'Marina Kramer',
+  'CH': 'Marina Kramer',
+  'FR': 'Isabela Martin',
+  'IE': 'Kieran Enright',
+  'NZ': 'Marina Zinakova'
+};
+
+let selectedMatrixInit = null;
+
 function renderMarkets() {
   const container = document.getElementById('marketsView');
   if (!calendarData) { container.innerHTML = ''; return; }
 
-  // Default to first market if not set
-  if (!selectedMarketView || !calendarData.markets.includes(selectedMarketView)) {
-    selectedMarketView = calendarData.markets[0];
-  }
+  const markets = calendarData.markets;
+  if (!selectedMarketView || !markets.includes(selectedMarketView)) selectedMarketView = markets[0];
 
-  // Get current filters (excluding market filter, which this view manages itself)
   const search = document.getElementById('searchInput').value.toLowerCase();
   const channel = document.getElementById('channelFilter').value;
   const status = document.getElementById('statusFilter').value;
@@ -6927,181 +6898,69 @@ function renderMarkets() {
     return true;
   }
 
-  // Market POC mapping
-  const MARKET_POCS = {
-    'US': 'Marina Kramer',
-    'UK': 'Kieran Enright',
-    'DE': 'Marina Kramer',
-    'AU': 'Marina Zinakova',
-    'CA': 'Marina Kramer',
-    'NL': 'Smriti Srivastava',
-    'SE': 'Marina Zinakova',
-    'DK': 'Marina Zinakova',
-    'NO': 'Marina Zinakova',
-    'BE': 'Smriti Srivastava',
-    'AT': 'Marina Kramer',
-    'CH': 'Marina Kramer',
-    'FR': 'Isabela Martin',
-    'IE': 'Kieran Enright',
-    'NZ': 'Marina Zinakova'
-  };
-
-  // Section A: Single Market Timeline
-  let html = '<div class="markets-view-selector">';
-  html += '<label>Select Market:</label>';
-  html += '<select onchange="setSelectedMarket(this.value)" id="marketsViewSelect">';
-  calendarData.markets.forEach(m => {
-    html += `<option value="${m}" ${m === selectedMarketView ? 'selected' : ''}>${m}</option>`;
-  });
-  html += '</select></div>';
-
-  // POC badge for selected market
-  const pocName = MARKET_POCS[selectedMarketView] || '';
-  if (pocName) {
-    html += `<div style="margin:12px 0 16px;padding:10px 16px;background:#f0fdf4;border:1px solid #bbf7d0;border-radius:8px;display:inline-flex;align-items:center;gap:8px;font-size:13px;">
-      <span style="font-weight:600;color:#166534;">POC:</span>
-      <span style="color:#15803d;">${pocName}</span>
-    </div>`;
+  function entriesFor(init, market) {
+    return (init.entries || []).filter(entry =>
+      (!entry.markets || entry.markets.length === 0 || entry.markets.includes(market)) && filterEntry(entry)
+    );
   }
 
-  // Get releases relevant to the selected market
-  const marketReleases = calendarData.releases.filter(r => {
-    if (!r.markets || r.markets.length === 0) return true;
-    return r.markets.includes(selectedMarketView);
-  }).sort((a, b) => new Date(a.date) - new Date(b.date));
-
-  // For each release, find campaigns for the selected market
-  marketReleases.forEach(release => {
-    const releaseDate = new Date(release.date + 'T00:00:00');
-    const releaseDateFormatted = releaseDate.toLocaleDateString('en-US', { month: 'long', day: 'numeric', year: 'numeric' });
-
-    // Find initiatives linked to this release
-    const linkedInits = calendarData.initiatives.filter(i => i.releaseId === release.id);
-
-    // Get entries for this market from linked initiatives
-    const marketEntries = [];
-    linkedInits.forEach(init => {
-      init.entries.forEach(entry => {
-        if (!entry.markets || entry.markets.length === 0 || entry.markets.includes(selectedMarketView)) {
-          if (filterEntry(entry)) {
-            marketEntries.push({ ...entry, initiative: init });
-          }
-        }
-      });
-    });
-
-    const entryCount = marketEntries.length;
-    const countLabel = entryCount === 0 ? `No campaigns for ${selectedMarketView}` : `${entryCount} campaign${entryCount === 1 ? '' : 's'}`;
-
-    html += '<div class="markets-release-card">';
-    html += `<div class="markets-release-card-header" style="cursor:pointer;" onclick="toggleMarketsRelease('${release.id}')">
-      <div class="release-icon"><span class="diamond"></span></div>
-      <span class="release-name">${release.name}</span>
-      <span class="release-date">${releaseDateFormatted}</span>
-      <span style="margin-left:auto;font-size:11px;color:#6B7280;font-weight:500;">${countLabel}</span>
-      <span class="markets-chevron" id="marketsChevron-${release.id}" style="margin-left:8px;transition:transform 0.2s;display:inline-block;">&#9660;</span>
-    </div>`;
-
-    html += `<div class="markets-release-body" id="marketsBody-${release.id}" style="display:none;">`;
-
-    if (marketEntries.length === 0) {
-      html += `<div class="markets-no-campaigns">No campaigns planned for ${selectedMarketView}</div>`;
-    } else {
-      const channelGroups = {};
-      marketEntries.forEach(e => {
-        const ch = e.channel;
-        if (!channelGroups[ch]) channelGroups[ch] = [];
-        channelGroups[ch].push(e);
-      });
-
-      html += '<div class="markets-entry-list">';
-      Object.keys(channelGroups).sort().forEach(ch => {
-        const chColor = CHANNEL_COLORS[ch] || { color: '#666', bg: '#f5f5f5' };
-        channelGroups[ch].forEach(entry => {
-          const st = STATUS_STYLES[entry.status] || STATUS_STYLES['planned'];
-          const statusLabel = entry.status.charAt(0).toUpperCase() + entry.status.slice(1);
-          const dateLabel = entry.endDate ? entry.date + ' to ' + entry.endDate : entry.date;
-          html += `<div class="markets-entry-item">
-            <span class="markets-entry-text">${entry.text}</span>
-            <span class="markets-entry-subchannel" style="background:${chColor.bg};color:${chColor.color};">${entry.subchannel || formatChannel(ch)}</span>
-            <span class="modal-entry-status" style="background:${st.bg};color:${st.color};font-size:10px;">${statusLabel}</span>
-            <span class="markets-entry-owner">${entry.owner || ''}</span>
-            <span class="markets-entry-dates">${dateLabel}</span>
-          </div>`;
-        });
-      });
-      html += '</div>';
-    }
-
-    html += '</div></div>';
-  });
-
-  // Section B: Market Comparison Grid
-  html += '<div class="markets-comparison-section">';
-  html += '<h3>Market Comparison</h3>';
-  html += '<div class="markets-comparison-card">';
-  html += '<table class="markets-comparison-table">';
-
-  // Header row
-  html += '<thead><tr><th>Release</th>';
-  calendarData.markets.forEach(m => {
-    html += `<th>${m}</th>`;
+  let html = '<div class="markets-matrix-card"><table class="markets-matrix"><thead><tr><th>Initiative</th>';
+  markets.forEach(m => {
+    const poc = MARKET_POCS[m];
+    html += `<th>${m}${poc ? `<span class="markets-matrix-poc">${poc}</span>` : ''}</th>`;
   });
   html += '</tr></thead><tbody>';
 
-  // Filter releases to current year or upcoming
-  const currentYearStart = new Date(new Date().getFullYear(), 0, 1);
-  const comparisonReleases = calendarData.releases.filter(r => {
-    const d = new Date(r.date + 'T00:00:00');
-    return d >= currentYearStart;
-  }).sort((a, b) => new Date(a.date) - new Date(b.date));
-
-  comparisonReleases.forEach(release => {
-    const releaseDate = new Date(release.date + 'T00:00:00');
-    const releaseDateFormatted = releaseDate.toLocaleDateString('en-US', { month: 'short', day: 'numeric' });
-
-    // Find initiatives linked to this release
-    const linkedInits = calendarData.initiatives.filter(i => i.releaseId === release.id);
-
-    html += '<tr>';
-    html += `<td>${release.name}<span class="comp-release-date">${releaseDateFormatted}</span></td>`;
-
-    calendarData.markets.forEach(market => {
-      // Count entries for this market in linked initiatives
-      let entryCount = 0;
-      linkedInits.forEach(init => {
-        init.entries.forEach(entry => {
-          if (!entry.markets || entry.markets.length === 0 || entry.markets.includes(market)) {
-            if (filterEntry(entry)) {
-              entryCount++;
-            }
-          }
-        });
-      });
-
-      const hasCampaigns = entryCount > 0;
-      html += `<td class="markets-cell" onclick="setSelectedMarket('${market}')">
-        <span class="markets-cell-indicator">
-          <span class="markets-dot ${hasCampaigns ? 'has-campaigns' : 'no-campaigns'}"></span>
-          <span class="markets-cell-count">${entryCount > 0 ? entryCount : ''}</span>
-        </span>
-      </td>`;
+  calendarData.initiatives.forEach(init => {
+    html += `<tr><th class="markets-matrix-init"><span class="nav-dot" style="background:${init.color}"></span>${escapeHTML(init.name)}</th>`;
+    markets.forEach(m => {
+      const count = entriesFor(init, m).length;
+      const classes = ['markets-matrix-cell'];
+      if (count) classes.push('has-campaigns');
+      if (selectedMatrixInit === init.id && selectedMarketView === m) classes.push('selected');
+      html += `<td class="${classes.join(' ')}" onclick="selectMatrixCell('${init.id}', '${m}')">${count || '&middot;'}</td>`;
     });
-
     html += '</tr>';
   });
+  html += '</tbody></table></div>';
 
-  html += '</tbody></table></div></div>';
+  const selectedInit = calendarData.initiatives.find(i => i.id === selectedMatrixInit);
+  if (selectedInit) {
+    const marketEntries = entriesFor(selectedInit, selectedMarketView).sort((a, b) => a.date.localeCompare(b.date));
+    html += '<div class="markets-detail-card">';
+    html += `<div class="markets-detail-header">${escapeHTML(selectedInit.name)} in ${selectedMarketView}</div>`;
+    if (marketEntries.length === 0) {
+      html += `<div class="markets-no-campaigns">No campaigns planned for ${selectedMarketView}</div>`;
+    } else {
+      html += '<div class="markets-entry-list">';
+      marketEntries.forEach(entry => {
+        const chColor = CHANNEL_COLORS[entry.channel] || { color: '#666', bg: '#f5f5f5' };
+        const st = STATUS_STYLES[entry.status] || STATUS_STYLES['planned'];
+        const statusLabel = entry.status.charAt(0).toUpperCase() + entry.status.slice(1);
+        const dateLabel = entry.endDate ? entry.date + ' to ' + entry.endDate : entry.date;
+        html += `<div class="markets-entry-item">
+          <span class="markets-entry-text">${entry.text}</span>
+          <span class="markets-entry-subchannel" style="background:${chColor.bg};color:${chColor.color};">${entry.subchannel || formatChannel(entry.channel)}</span>
+          <span class="modal-entry-status" style="background:${st.bg};color:${st.color};font-size:10px;">${statusLabel}</span>
+          <span class="markets-entry-owner">${entry.owner || ''}</span>
+          <span class="markets-entry-dates">${dateLabel}</span>
+        </div>`;
+      });
+      html += '</div>';
+    }
+    html += '</div>';
+  } else {
+    html += '<div class="markets-no-campaigns">Select a cell to see that initiative\'s campaigns in the market</div>';
+  }
 
   container.innerHTML = html;
 }
 
-function setSelectedMarket(market) {
+function selectMatrixCell(initId, market) {
+  const same = selectedMatrixInit === initId && selectedMarketView === market;
+  selectedMatrixInit = same ? null : initId;
   selectedMarketView = market;
   renderMarkets();
-  // Scroll to top of markets view
-  const selector = document.getElementById('marketsViewSelect');
-  if (selector) selector.value = market;
 }
 
 // MODAL
@@ -7550,7 +7409,7 @@ function deleteOnePagerInit() {
   calendarData.initiatives = calendarData.initiatives.filter(i => i.id !== editingOnePagerInitId);
   persistData();
   closeModal('onePagerFormModal');
-  activeCampaignPage = calendarData.initiatives.length > 0 ? calendarData.initiatives[0].id : null;
+  activeCampaignPage = null;
   buildInitTabs();
   buildLegend();
   buildOwnerFilter();
@@ -8398,14 +8257,37 @@ function renderTeamBreakdown() {
 
 // ─── CAMPAIGNS ENGINE ───────────────────────────────────────────────
 
+function renderCampaignOverview(inits) {
+  if (inits.length === 0) return '<div class="campaign-overview-empty">No initiatives yet.</div>';
+  let html = '<div class="campaign-overview">';
+  inits.forEach(init => {
+    const entries = init.entries || [];
+    const completed = entries.filter(e => e.status === 'completed').length;
+    const live = entries.filter(e => e.status === 'live').length;
+    const planned = entries.filter(e => e.status === 'planned').length;
+    const dates = entries.map(e => e.date).sort();
+    const endDates = entries.map(e => e.endDate || e.date).sort();
+    const range = dates[0] ? `${formatDateShort(dates[0])} to ${formatDateShort(endDates[endDates.length - 1])}` : 'Dates TBD';
+    const channels = [...new Set(entries.map(e => e.channel).filter(Boolean))];
+    html += `<button class="campaign-card" style="border-top-color:${init.color}" onclick="setCampaignPage('${init.id}')">`;
+    html += `<div class="campaign-card-name">${escapeHTML(init.name)}</div>`;
+    if (init.marketingGoal) html += `<div class="campaign-card-goal">${escapeHTML(init.marketingGoal)}</div>`;
+    html += `<div class="campaign-card-meta">${range}</div>`;
+    html += `<div class="campaign-card-stats"><span>${live} live</span><span>${planned} planned</span><span>${completed} completed</span></div>`;
+    if (channels.length) html += `<div class="campaign-card-meta">${channels.map(escapeHTML).join(', ')}</div>`;
+    html += `</button>`;
+  });
+  html += '</div>';
+  return html;
+}
+
 function renderCampaigns() {
   if (!calendarData) return;
   const container = document.getElementById('campaignsView');
   const inits = calendarData.initiatives;
 
-  if (!activeCampaignPage && inits.length > 0) activeCampaignPage = inits[0].id;
-
   let html = '<div class="campaigns-nav">';
+  html += `<button class="campaigns-nav-btn${!activeCampaignPage ? ' active' : ''}" onclick="setCampaignPage(null)">All</button>`;
   inits.forEach(init => {
     html += `<button class="campaigns-nav-btn${activeCampaignPage === init.id ? ' active' : ''}" onclick="setCampaignPage('${init.id}')"><span class="nav-dot" style="background:${init.color}"></span>${init.name}</button>`;
   });
@@ -8415,14 +8297,15 @@ function renderCampaigns() {
   html += '</div>';
 
   const init = inits.find(i => i.id === activeCampaignPage);
-  if (init) html += renderCampaignPage(init);
+  html += init ? renderCampaignPage(init) : renderCampaignOverview(inits);
 
   container.innerHTML = html;
 }
 
 function setCampaignPage(page) {
   activeCampaignPage = page;
-  sessionStorage.setItem('pmmHubCampaignPage', page);
+  if (page) sessionStorage.setItem('pmmHubCampaignPage', page);
+  else sessionStorage.removeItem('pmmHubCampaignPage');
   updateHash('campaigns', null, page);
   renderCampaigns();
 }
@@ -9130,98 +9013,77 @@ function deleteBestPractice(channel, id) {
   renderBestPractices();
 }
 
-function toggleAllBP(expand) {
-  BP_CHANNELS.forEach(ch => {
-    const body = document.getElementById('bp-body-' + ch.id);
-    const chevron = document.getElementById('bp-chevron-' + ch.id);
-    if (!body || !chevron) return;
-    if (expand) {
-      body.classList.add('open');
-      chevron.classList.add('expanded');
-    } else {
-      body.classList.remove('open');
-      chevron.classList.remove('expanded');
-    }
-  });
+let selectedBPChannel = null;
+
+function selectBPChannel(channelId) {
+  selectedBPChannel = channelId;
+  renderBestPractices();
 }
 
 function renderBestPractices() {
   const container = document.getElementById('bestPracticesView');
   const bp = getBestPractices();
+  if (!selectedBPChannel || !BP_CHANNELS.some(c => c.id === selectedBPChannel)) selectedBPChannel = BP_CHANNELS[0].id;
+  const ch = BP_CHANNELS.find(c => c.id === selectedBPChannel);
+  const entries = bp[ch.id] || [];
 
-  let html = `<div class="bp-container">`;
-  html += `<div style="display:flex;gap:8px;margin-bottom:16px;">`;
-  html += `<button onclick="toggleAllBP(true)" style="padding:6px 14px;font-size:12px;font-weight:600;border:1px solid var(--border-color);border-radius:6px;background:var(--bg-secondary);color:var(--text-primary);cursor:pointer;font-family:inherit;transition:all 0.2s;">Expand All</button>`;
-  html += `<button onclick="toggleAllBP(false)" style="padding:6px 14px;font-size:12px;font-weight:600;border:1px solid var(--border-color);border-radius:6px;background:var(--bg-secondary);color:var(--text-primary);cursor:pointer;font-family:inherit;transition:all 0.2s;">Collapse All</button>`;
-  html += `</div>`;
+  let html = '<div class="bp-container"><div class="bp-layout">';
 
-  BP_CHANNELS.forEach(ch => {
-    const entries = bp[ch.id] || [];
-    const isExpanded = false;
-    html += `<div class="bp-channel-card" id="bp-card-${ch.id}">`;
-    html += `<div class="bp-channel-header" onclick="toggleBPChannel('${ch.id}')">`;
-    html += `<span class="bp-channel-dot" style="background:${ch.color}"></span>`;
-    html += `<span class="bp-channel-name">${ch.name}</span>`;
-    html += `<span class="bp-entry-count">${entries.length}</span>`;
-    html += `<span class="bp-chevron ${isExpanded ? 'expanded' : ''}" id="bp-chevron-${ch.id}">&#9662;</span>`;
-    html += `</div>`;
-    html += `<div class="bp-channel-body ${isExpanded ? 'open' : ''}" id="bp-body-${ch.id}">`;
-
-    if (entries.length === 0) {
-      html += `<div class="bp-empty">No best practices added yet for ${ch.name}.</div>`;
-    } else {
-      html += `<div class="bp-entries">`;
-      entries.forEach(entry => {
-        const isBaseline = entry.id.startsWith('bp-base-');
-        html += `<div class="bp-entry${isBaseline ? ' bp-baseline' : ''}">`;
-        if (!isBaseline) {
-          html += `<button class="bp-entry-delete" onclick="deleteBestPractice('${ch.id}','${entry.id}')" title="Remove">&times;</button>`;
-        }
-        const isPlaybook = entry.source && entry.source.indexOf('Tech Feature Marketing Playbook') !== -1;
-        const isPCA = entry.source && entry.source.indexOf('Scrub Daddy x HelloFresh UK PCA') !== -1;
-        html += `<div class="bp-entry-title">${escapeHTML(entry.title)}`;
-        if (isPCA) html += `<span class="bp-playbook-badge" style="background:#067A46;color:white;">HFUK ScrubDaddy x HF</span>`;
-        else if (isPlaybook) html += `<span class="bp-playbook-badge">Tech Feature Playbook</span>`;
-        else if (isBaseline) html += `<span class="bp-baseline-badge">2026 Baseline</span>`;
-        html += `</div>`;
-        html += `<div class="bp-entry-content">${escapeHTML(entry.content)}</div>`;
-        html += `<div class="bp-entry-meta">`;
-        html += `<span>Added by ${escapeHTML(entry.addedBy)}</span>`;
-        html += `<span>${entry.date}</span>`;
-        if (entry.source) html += `<span>Source: ${escapeHTML(entry.source)}</span>`;
-        html += `</div></div>`;
-      });
-      html += `</div>`;
-    }
-
-    html += `<button class="bp-add-btn" onclick="showBPForm('${ch.id}')">+ Add best practice</button>`;
-    html += `<div class="bp-add-form" id="bp-form-${ch.id}" style="display:none;">
-      <input type="text" id="bp-title-${ch.id}" placeholder="Title (e.g. Subject line length)">
-      <textarea id="bp-content-${ch.id}" placeholder="Best practice details..."></textarea>
-      <input type="text" id="bp-source-${ch.id}" placeholder="Source (optional, e.g. Q1 results analysis)">
-      <div class="bp-add-form-actions">
-        <button class="bp-cancel-btn" onclick="hideBPForm('${ch.id}')">Cancel</button>
-        <button class="bp-save-btn" onclick="submitBPForm('${ch.id}')">Save</button>
-      </div>
-    </div>`;
-
-    html += `</div></div>`;
+  html += '<div class="bp-channel-grid">';
+  BP_CHANNELS.forEach(c => {
+    const channelEntries = bp[c.id] || [];
+    const latest = channelEntries.map(e => e.date).sort().pop();
+    html += `<button class="bp-channel-tile${c.id === ch.id ? ' active' : ''}" onclick="selectBPChannel('${c.id}')">`;
+    html += `<span class="bp-channel-dot" style="background:${c.color}"></span>`;
+    html += `<span class="bp-channel-name">${c.name}</span>`;
+    html += `<span class="bp-tile-meta">${channelEntries.length} ${channelEntries.length === 1 ? 'entry' : 'entries'}${latest ? `, latest ${latest}` : ''}</span>`;
+    html += `</button>`;
   });
+  html += '</div>';
 
-  html += `</div>`;
-  container.innerHTML = html;
-}
+  html += '<div class="bp-pane">';
+  html += `<div class="bp-pane-header"><span class="bp-channel-dot" style="background:${ch.color}"></span><span class="bp-channel-name">${ch.name}</span><span class="bp-entry-count">${entries.length}</span></div>`;
 
-function toggleBPChannel(channelId) {
-  const body = document.getElementById('bp-body-' + channelId);
-  const chevron = document.getElementById('bp-chevron-' + channelId);
-  if (body.classList.contains('open')) {
-    body.classList.remove('open');
-    chevron.classList.remove('expanded');
+  if (entries.length === 0) {
+    html += `<div class="bp-empty">No best practices added yet for ${ch.name}.</div>`;
   } else {
-    body.classList.add('open');
-    chevron.classList.add('expanded');
+    html += `<div class="bp-entries">`;
+    entries.forEach(entry => {
+      const isBaseline = entry.id.startsWith('bp-base-');
+      html += `<div class="bp-entry${isBaseline ? ' bp-baseline' : ''}">`;
+      if (!isBaseline) {
+        html += `<button class="bp-entry-delete" onclick="deleteBestPractice('${ch.id}','${entry.id}')" title="Remove">&times;</button>`;
+      }
+      const isPlaybook = entry.source && entry.source.indexOf('Tech Feature Marketing Playbook') !== -1;
+      const isPCA = entry.source && entry.source.indexOf('Scrub Daddy x HelloFresh UK PCA') !== -1;
+      html += `<div class="bp-entry-title">${escapeHTML(entry.title)}`;
+      if (isPCA) html += `<span class="bp-playbook-badge" style="background:#067A46;color:white;">HFUK ScrubDaddy x HF</span>`;
+      else if (isPlaybook) html += `<span class="bp-playbook-badge">Tech Feature Playbook</span>`;
+      else if (isBaseline) html += `<span class="bp-baseline-badge">2026 Baseline</span>`;
+      html += `</div>`;
+      html += `<div class="bp-entry-content">${escapeHTML(entry.content)}</div>`;
+      html += `<div class="bp-entry-meta">`;
+      html += `<span>Added by ${escapeHTML(entry.addedBy)}</span>`;
+      html += `<span>${entry.date}</span>`;
+      if (entry.source) html += `<span>Source: ${escapeHTML(entry.source)}</span>`;
+      html += `</div></div>`;
+    });
+    html += `</div>`;
   }
+
+  html += `<button class="bp-add-btn" onclick="showBPForm('${ch.id}')">+ Add best practice</button>`;
+  html += `<div class="bp-add-form" id="bp-form-${ch.id}" style="display:none;">
+    <input type="text" id="bp-title-${ch.id}" placeholder="Title (e.g. Subject line length)">
+    <textarea id="bp-content-${ch.id}" placeholder="Best practice details..."></textarea>
+    <input type="text" id="bp-source-${ch.id}" placeholder="Source (optional, e.g. Q1 results analysis)">
+    <div class="bp-add-form-actions">
+      <button class="bp-cancel-btn" onclick="hideBPForm('${ch.id}')">Cancel</button>
+      <button class="bp-save-btn" onclick="submitBPForm('${ch.id}')">Save</button>
+    </div>
+  </div>`;
+  html += '</div></div></div>';
+
+  container.innerHTML = html;
 }
 
 function showBPForm(channelId) {
