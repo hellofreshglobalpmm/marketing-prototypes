@@ -764,43 +764,6 @@ body {
   color: white;
 }
 
-/* Export buttons */
-.export-btns {
-  display: flex;
-  gap: 4px;
-}
-
-.export-btn {
-  padding: 6px 10px;
-  border: 1px solid var(--border);
-  border-radius: var(--radius-sm);
-  background: white;
-  font-size: 11px;
-  font-weight: 500;
-  font-family: var(--font-body);
-  cursor: pointer;
-  transition: all 0.15s;
-  box-shadow: var(--shadow-sm);
-}
-
-.export-btn:hover {
-  background: var(--brand-green-light);
-  color: var(--brand-green);
-  border-color: var(--brand-green);
-}
-
-.import-btn {
-  background: var(--brand-green-light);
-  color: var(--brand-green);
-  border-color: var(--brand-green);
-  font-weight: 600;
-}
-
-.import-btn:hover {
-  background: var(--brand-green);
-  color: white;
-}
-
 /* CALENDAR CONTENT */
 .calendar-content {
   max-width: none;
@@ -1360,6 +1323,202 @@ body {
 
 .quarter-view.active { display: block; }
 
+
+/* TOUCHPOINT MAP VIEW */
+.touchpoint-view {
+  display: none;
+}
+
+.touchpoint-view.active {
+  display: block;
+}
+
+.tp-container {
+  max-width: 1200px;
+}
+
+.tp-intro {
+  font-size: 14px;
+  color: var(--text-secondary);
+  line-height: 1.6;
+  max-width: 720px;
+  margin: 0 0 6px;
+}
+
+.tp-source {
+  font-size: 12px;
+  color: var(--text-tertiary);
+  margin: 0 0 24px;
+}
+
+.tp-source a {
+  color: var(--brand-green);
+}
+
+.tp-matrix-card {
+  background: white;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow-card);
+  overflow-x: auto;
+  margin-bottom: 32px;
+}
+
+.tp-matrix {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 13px;
+}
+
+.tp-matrix th,
+.tp-matrix td {
+  padding: 9px 16px;
+  border-bottom: 1px solid var(--border-light);
+  text-align: left;
+}
+
+.tp-matrix tr:last-child td {
+  border-bottom: none;
+}
+
+.tp-matrix thead th {
+  font-size: 11px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.4px;
+  color: var(--text-tertiary);
+}
+
+.tp-matrix .tp-stage-head,
+.tp-matrix .tp-stage-cell {
+  text-align: center;
+  width: 120px;
+}
+
+.tp-group-row td {
+  background: var(--bg-cream);
+  font-family: var(--font-headline);
+  font-size: 12px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.4px;
+  color: var(--brand-green-dark);
+}
+
+.tp-name {
+  font-weight: 500;
+  color: var(--text-primary);
+}
+
+.tp-dot {
+  display: inline-block;
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  vertical-align: middle;
+}
+
+.tp-stage-head .tp-dot {
+  margin-right: 6px;
+}
+
+.tp-dot-off {
+  border: 1.5px solid var(--border);
+}
+
+.tp-group-title {
+  font-family: var(--font-headline);
+  font-size: 13px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.4px;
+  color: var(--text-tertiary);
+  margin: 0 0 12px;
+}
+
+.tp-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+  gap: 14px;
+  margin-bottom: 28px;
+}
+
+.tp-card {
+  background: white;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow-card);
+  padding: 16px 18px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.tp-card-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  flex-wrap: wrap;
+  gap: 8px 10px;
+}
+
+.tp-card-name {
+  font-family: var(--font-headline);
+  font-size: 15px;
+  font-weight: 700;
+  color: var(--text-primary);
+}
+
+.tp-card-stages {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+}
+
+.tp-pill {
+  font-size: 10px;
+  font-weight: 600;
+  color: #fff;
+  background: var(--pill);
+  border-radius: 999px;
+  padding: 2px 8px;
+}
+
+.tp-card-desc {
+  font-size: 13px;
+  line-height: 1.55;
+  color: var(--text-secondary);
+  margin: 0;
+}
+
+.tp-meta {
+  display: grid;
+  gap: 6px;
+  margin: 0;
+  font-size: 12px;
+}
+
+.tp-meta div {
+  display: grid;
+  grid-template-columns: 80px 1fr;
+  gap: 8px;
+}
+
+.tp-meta dt {
+  font-weight: 600;
+  color: var(--text-tertiary);
+}
+
+.tp-meta dd {
+  margin: 0;
+  color: var(--text-primary);
+}
+
+.tp-note {
+  font-size: 12px;
+  color: var(--text-tertiary);
+  margin: 8px 0 0;
+}
 
 /* BEST PRACTICES VIEW */
 .best-practices-view {
@@ -3907,152 +4066,6 @@ body {
   padding: 24px;
 }
 
-.cp-gantt-scroll { overflow-x: auto; }
-.cp-gantt { min-width: 760px; font-size: 12px; }
-.cp-lane {
-  display: grid;
-  grid-template-columns: 150px 1fr;
-  border-bottom: 1px solid var(--border-light);
-}
-.cp-lane:last-child { border-bottom: none; }
-.cp-lane-label {
-  display: flex;
-  align-items: center;
-  gap: 8px;
-  padding-right: 12px;
-  font-weight: 600;
-  color: var(--text-primary);
-}
-.cp-lane-count {
-  margin-left: auto;
-  font-size: 11px;
-  font-weight: 500;
-  color: var(--text-tertiary);
-}
-.cp-lane-head .cp-lane-label {
-  font-size: 11px;
-  text-transform: uppercase;
-  letter-spacing: 0.4px;
-  color: var(--text-tertiary);
-}
-.cp-track { position: relative; min-height: 30px; }
-.cp-track-head { height: 40px; }
-.cp-track-phase { height: 30px; }
-.cp-dot {
-  width: 8px;
-  height: 8px;
-  border-radius: 50%;
-  flex-shrink: 0;
-}
-.cp-month-label {
-  position: absolute;
-  top: 6px;
-  font-size: 11px;
-  font-weight: 600;
-  color: var(--text-tertiary);
-  border-left: 1px solid var(--border);
-  padding-left: 6px;
-  line-height: 14px;
-}
-.cp-golive-tag {
-  position: absolute;
-  top: 22px;
-  font-size: 10px;
-  font-weight: 700;
-  color: var(--brand-green);
-  white-space: nowrap;
-}
-.cp-grid-line {
-  position: absolute;
-  top: 0;
-  bottom: 0;
-  border-left: 1px solid var(--border-light);
-}
-.cp-golive {
-  position: absolute;
-  top: 0;
-  bottom: 0;
-  border-left: 2px dashed var(--brand-green);
-}
-.cp-today {
-  position: absolute;
-  top: 0;
-  bottom: 0;
-  border-left: 1px solid #DC2626;
-}
-.cp-phase {
-  position: absolute;
-  top: 4px;
-  height: 22px;
-  min-width: 6px;
-  box-sizing: border-box;
-  padding: 0 6px;
-  border-radius: 6px;
-  color: #fff;
-  font-size: 11px;
-  font-weight: 600;
-  line-height: 22px;
-  white-space: nowrap;
-  overflow: hidden;
-  text-overflow: ellipsis;
-}
-.cp-item {
-  position: absolute;
-  height: 16px;
-  box-sizing: border-box;
-  padding: 0 6px;
-  border-radius: 5px;
-  background: var(--c);
-  color: #fff;
-  font-size: 10px;
-  font-weight: 600;
-  line-height: 14px;
-  white-space: nowrap;
-  overflow: hidden;
-  text-overflow: ellipsis;
-  box-shadow: 0 1px 2px rgba(0,0,0,0.08);
-}
-.cp-item.cp-editable { cursor: pointer; }
-.cp-item.cp-point {
-  width: 12px;
-  height: 12px;
-  padding: 0;
-  border-radius: 50%;
-  transform: translateX(-50%);
-}
-.cp-item.cp-planned {
-  background: #fff;
-  color: var(--c);
-  border: 1.5px dashed var(--c);
-  box-shadow: none;
-}
-.cp-item.cp-live { box-shadow: 0 0 0 2px #fff, 0 0 0 3.5px #10B981; }
-.cp-legend {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 16px;
-  font-size: 12px;
-  color: var(--text-tertiary);
-  margin-top: 14px;
-}
-.cp-legend span {
-  display: inline-flex;
-  align-items: center;
-  gap: 6px;
-}
-.cp-leg {
-  display: inline-block;
-  width: 14px;
-  height: 10px;
-  border-radius: 3px;
-  background: #94A3B8;
-}
-.cp-leg-planned { background: #fff; border: 1.5px dashed #94A3B8; }
-.cp-leg-live { background: #94A3B8; box-shadow: 0 0 0 2px #fff, 0 0 0 3.5px #10B981; }
-.cp-leg-completed { background: #6366F1; }
-.cp-leg-golive { width: 0; height: 12px; background: none; border-left: 2px dashed var(--brand-green); border-radius: 0; }
-.cp-leg-today { width: 0; height: 12px; background: none; border-left: 1px solid #DC2626; border-radius: 0; }
-
 @media (max-width: 768px) {
   .cp-header { padding: 22px 20px 18px; }
   .cp-header-top { flex-direction: column; }
@@ -4639,7 +4652,7 @@ body {
 
 @media print {
   .sidebar, .top-bar, .controls-bar, .shortcuts-badge, .shortcuts-panel,
-  .legend-container, .export-btns { display: none !important; }
+  .legend-container { display: none !important; }
   .app.active { display: block !important; }
   .app-main { margin: 0 !important; padding: 0 !important; }
   .calendar-content { padding: 0 !important; }
@@ -4710,6 +4723,10 @@ body {
       <div class="sidebar-item" data-sidebar="best-practices" onclick="sidebarNav('best-practices')">
         <span class="sidebar-icon">&#128218;</span>
         <span class="sidebar-label">Best Practices</span>
+      </div>
+      <div class="sidebar-item" data-sidebar="touchpoint-map" onclick="sidebarNav('touchpoint-map')">
+        <span class="sidebar-icon">&#128506;</span>
+        <span class="sidebar-label">Touchpoint Map</span>
       </div>
       <div class="sidebar-divider"></div>
       <div class="sidebar-section-label">Resources</div>
@@ -4803,12 +4820,6 @@ body {
             <div class="market-dropdown-list" id="marketDropdownList"></div>
           </div>
         </div>
-        <div class="export-btns">
-          <button class="export-btn" onclick="exportJSON()">JSON</button>
-          <button class="export-btn" onclick="exportCSV()">CSV</button>
-          <button class="export-btn import-btn" id="importBtn" onclick="document.getElementById('csvFileInput').click()" style="display:none;">Import CSV</button>
-          <input type="file" id="csvFileInput" accept=".csv" style="display:none;" onchange="handleCSVImport(event)">
-        </div>
       </div>
     </div>
 
@@ -4832,6 +4843,7 @@ body {
     <div class="ask-advisor-view" id="askAdvisorView"></div>
     <div class="ask-ei-view" id="askEIView"></div>
     <div class="best-practices-view" id="bestPracticesView"></div>
+    <div class="touchpoint-view" id="touchpointView"></div>
     <div class="campaigns-view" id="campaignsView"></div>
     <div class="team-breakdown-view" id="teamBreakdownView"></div>
     <div class="airtable-view" id="airtableView" style="display:none;width:100%;height:calc(100vh - 120px);"><iframe src="https://airtable.com/embed/appCRWMQmUyqzb6bP/shrtNkBiWQdKdX1W3" frameborder="0" style="width:100%;height:100%;border-radius:8px;"></iframe></div>
@@ -5132,7 +5144,6 @@ function showApp() {
   document.getElementById('sidebarAvatar').textContent = currentUser.firstName[0];
   document.getElementById('sidebarUserName').textContent = currentUser.name || currentUser.firstName;
   document.getElementById('sidebarUserRole').textContent = isEditor ? 'Editor' : 'Viewer';
-  if (isEditor) document.getElementById('importBtn').style.display = '';
   loadData();
   initDragAndDrop();
 }
@@ -5362,7 +5373,8 @@ function sidebarNav(mode, view, skipHash) {
     'campaigns': 'Initiatives',
     'ask-advisor': 'Ask Advisor',
     'ask-ei': 'Ask the EI',
-    'best-practices': 'Best Practices'
+    'best-practices': 'Best Practices',
+    'touchpoint-map': 'Touchpoint Map'
   };
   document.getElementById('pageTitle').textContent = titles[mode] || 'Product Marketing Hub';
 
@@ -5421,6 +5433,7 @@ function setMode(mode) {
   document.getElementById('askAdvisorView').classList.remove('active');
   document.getElementById('askEIView').classList.remove('active');
   document.getElementById('bestPracticesView').classList.remove('active');
+  document.getElementById('touchpointView').classList.remove('active');
   document.getElementById('campaignsView').classList.remove('active');
   document.getElementById('airtableView').style.display = 'none';
   document.getElementById('brandPlanningView').style.display = 'none';
@@ -5482,6 +5495,12 @@ function setMode(mode) {
     navButtons.forEach(b => b.style.display = 'none');
     document.getElementById('bestPracticesView').classList.add('active');
     renderBestPractices();
+  } else if (mode === 'touchpoint-map') {
+    marketingOnlyEls.forEach(el => { if (el) el.style.display = 'none'; });
+    navButtons.forEach(b => b.style.display = 'none');
+    document.getElementById('controlsBar').style.display = 'none';
+    document.getElementById('touchpointView').classList.add('active');
+    renderTouchpointMap();
   } else if (mode === 'team-breakdown') {
     marketingOnlyEls.forEach(el => { if (el) el.style.display = 'none'; });
     navButtons.forEach(b => b.style.display = 'none');
@@ -5732,6 +5751,10 @@ function updateNavLabel() {
   }
   if (currentMode === 'best-practices') {
     label.textContent = 'Best Practices';
+    return;
+  }
+  if (currentMode === 'touchpoint-map') {
+    label.textContent = 'Touchpoint Map';
     return;
   }
   if (currentView === 'year') {
@@ -7437,11 +7460,6 @@ function openNewEntryForm(date) {
   document.getElementById('entryFormModal').classList.add('active');
 }
 
-function openNewEntryFormForInit(initId) {
-  openNewEntryForm();
-  document.getElementById('formInitiative').value = initId;
-}
-
 let editingOnePagerInitId = null;
 let opDynamicFieldsList = [];
 
@@ -7789,243 +7807,6 @@ function createJiraTicket() {
   }).catch(() => {
     window.open('https://hellofresh.atlassian.net/servicedesk/customer/portal/1827/group/-1', '_blank');
   });
-}
-
-// EXPORT
-function exportJSON() {
-  const blob = new Blob([JSON.stringify(calendarData, null, 2)], { type: 'application/json' });
-  downloadBlob(blob, 'campaign-calendar.json');
-}
-
-function exportCSV() {
-  let csv = 'Initiative,Entry,Channel,Subchannel,Owner,Start Date,End Date,Status,Markets,Jira Link,Airtable Link,Notes\n';
-  calendarData.initiatives.forEach(init => {
-    init.entries.forEach(e => {
-      const jira = e.jiraTicket || '';
-      const airtable = e.airtableRecord || '';
-      csv += `"${init.name}","${e.text}","${e.channel}","${e.subchannel || ''}","${e.owner || ''}","${e.date}","${e.endDate || ''}","${e.status}","${(e.markets || []).join('; ')}","${jira}","${airtable}","${(e.notes || '').replace(/"/g, '""')}"\n`;
-    });
-  });
-  const blob = new Blob([csv], { type: 'text/csv' });
-  downloadBlob(blob, 'campaign-calendar.csv');
-}
-
-function downloadBlob(blob, filename) {
-  const url = URL.createObjectURL(blob);
-  const a = document.createElement('a');
-  a.href = url;
-  a.download = filename;
-  document.body.appendChild(a);
-  a.click();
-  document.body.removeChild(a);
-  URL.revokeObjectURL(url);
-}
-
-// CSV IMPORT
-function handleCSVImport(event) {
-  if (!isEditor) return;
-  const file = event.target.files[0];
-  if (!file) return;
-
-  const reader = new FileReader();
-  reader.onload = function(e) {
-    const text = e.target.result;
-    const rows = parseCSV(text);
-    if (rows.length < 2) { alert('No data rows found in CSV.'); return; }
-
-    const headers = rows[0].map(h => h.trim().toLowerCase());
-    const data = rows.slice(1).filter(row => row.some(cell => cell.trim()));
-
-    // Map columns
-    const col = (name) => headers.indexOf(name);
-    const iInit = col('initiative name');
-    const iPoc = col('initiative poc');
-    const iObj = col('initiative objective');
-    const iRelease = col('release link');
-    const iText = col('entry text');
-    const iChannel = col('channel');
-    const iSubchannel = col('subchannel');
-    const iOwner = col('owner');
-    const iStart = col('start date');
-    const iEnd = col('end date');
-    const iStatus = col('status');
-    const iMarkets = col('markets');
-    const iNotes = col('notes');
-    const iJira = col('jira link');
-    const iAirtable = col('airtable link');
-
-    if (iText === -1 || iChannel === -1 || iStart === -1) {
-      alert('CSV must have at minimum: Entry Text, Channel, and Start Date columns.');
-      return;
-    }
-
-    // Group rows by initiative
-    let currentInitName = '';
-    let currentInitPoc = '';
-    let currentInitObj = '';
-    let currentRelease = '';
-    let currentInitJira = '';
-    let currentInitAirtable = '';
-    const importedInits = {};
-
-    data.forEach(row => {
-      const get = (idx) => idx >= 0 && idx < row.length ? row[idx].trim() : '';
-
-      // When a new initiative name appears, capture initiative-level fields
-      if (get(iInit)) {
-        currentInitName = get(iInit);
-        currentInitJira = get(iJira) || '';
-        currentInitAirtable = get(iAirtable) || '';
-      }
-      if (get(iPoc)) currentInitPoc = get(iPoc);
-      if (get(iObj)) currentInitObj = get(iObj);
-      if (get(iRelease)) currentRelease = get(iRelease);
-
-      if (!currentInitName) currentInitName = 'Imported Campaign';
-
-      if (!importedInits[currentInitName]) {
-        importedInits[currentInitName] = {
-          poc: currentInitPoc,
-          objective: currentInitObj,
-          releaseName: currentRelease,
-          jiraEpic: currentInitJira || undefined,
-          airtableView: currentInitAirtable || undefined,
-          entries: []
-        };
-      }
-
-      const entryText = get(iText);
-      if (!entryText) return;
-
-      const channelRaw = get(iChannel).toLowerCase();
-      const channelMap = { 'crm': 'crm', 'paid': 'paid', 'organic': 'organic', 'influencers': 'influencers', 'web': 'web', 'app store': 'appstore', 'appstore': 'appstore', 'print': 'print' };
-      const channel = channelMap[channelRaw] || 'crm';
-
-      const statusRaw = get(iStatus).toLowerCase();
-      const statusMap = { 'planned': 'planned', 'in progress': 'live', 'in-progress': 'live', 'live': 'live', 'completed': 'completed' };
-      const entryStatus = statusMap[statusRaw] || 'planned';
-
-      const marketsRaw = get(iMarkets);
-      let markets = [];
-      if (marketsRaw.toLowerCase() === 'all') {
-        markets = [...calendarData.markets];
-      } else {
-        markets = marketsRaw.split(',').map(m => m.trim()).filter(Boolean);
-      }
-
-      const entryJira = get(iJira) || undefined;
-      const entryAirtable = get(iAirtable) || undefined;
-
-      importedInits[currentInitName].entries.push({
-        id: 'imp' + Date.now() + Math.random().toString(36).slice(2, 6),
-        text: entryText,
-        channel: channel,
-        subchannel: get(iSubchannel),
-        owner: get(iOwner),
-        date: get(iStart),
-        endDate: get(iEnd) || undefined,
-        status: entryStatus,
-        markets: markets.length > 0 ? markets : [...calendarData.markets],
-        jiraTicket: entryJira,
-        airtableRecord: entryAirtable,
-        notes: get(iNotes)
-      });
-    });
-
-    // Merge into calendarData
-    const INIT_COLORS = ['#EA580C', '#7C3AED', '#0D9488', '#DC2626', '#059669', '#2563EB', '#92400E', '#16A34A'];
-    let colorIdx = calendarData.initiatives.length;
-
-    Object.entries(importedInits).forEach(([name, data]) => {
-      // Check if initiative already exists
-      const existing = calendarData.initiatives.find(i => i.name.toLowerCase() === name.toLowerCase());
-      if (existing) {
-        existing.entries.push(...data.entries);
-        // Update initiative-level links if provided and not already set
-        if (data.jiraEpic && !existing.jiraEpic) existing.jiraEpic = data.jiraEpic;
-        if (data.airtableView && !existing.airtableView) existing.airtableView = data.airtableView;
-      } else {
-        // Find releaseId from release name
-        let releaseId = undefined;
-        if (data.releaseName) {
-          const release = calendarData.releases.find(r => r.name.toLowerCase() === data.releaseName.toLowerCase());
-          if (release) releaseId = release.id;
-        }
-
-        calendarData.initiatives.push({
-          id: 'init-' + name.toLowerCase().replace(/[^a-z0-9]/g, '').slice(0, 12) + Date.now().toString(36).slice(-4),
-          name: name,
-          poc: data.poc || currentUser.firstName,
-          objective: data.objective || '',
-          markets: [...new Set(data.entries.flatMap(e => e.markets))],
-          releaseId: releaseId,
-          jiraEpic: data.jiraEpic,
-          airtableView: data.airtableView,
-          color: INIT_COLORS[colorIdx % INIT_COLORS.length],
-          entries: data.entries
-        });
-        colorIdx++;
-      }
-    });
-
-    // Save and refresh
-    persistData();
-    buildOwnerFilter();
-    buildInitTabs();
-    buildMarketPills();
-    buildLegend();
-    render();
-
-    // Push live: download updated calendar-data.json for the repo
-    const totalEntries = Object.values(importedInits).reduce((sum, i) => sum + i.entries.length, 0);
-    const initNames = Object.keys(importedInits).join(', ');
-    const jsonBlob = new Blob([JSON.stringify(calendarData, null, 2)], { type: 'application/json' });
-    downloadBlob(jsonBlob, 'calendar-data.json');
-    alert(`Imported ${totalEntries} entries (${initNames}).\n\ncalendar-data.json has been downloaded. Drop it into the prototypes folder and run:\n\npush-calendar`);
-  };
-  reader.readAsText(file);
-  event.target.value = '';
-}
-
-function parseCSV(text) {
-  const rows = [];
-  let current = [];
-  let cell = '';
-  let inQuotes = false;
-
-  for (let i = 0; i < text.length; i++) {
-    const ch = text[i];
-    if (inQuotes) {
-      if (ch === '"' && text[i + 1] === '"') {
-        cell += '"';
-        i++;
-      } else if (ch === '"') {
-        inQuotes = false;
-      } else {
-        cell += ch;
-      }
-    } else {
-      if (ch === '"') {
-        inQuotes = true;
-      } else if (ch === ',') {
-        current.push(cell);
-        cell = '';
-      } else if (ch === '\n' || (ch === '\r' && text[i + 1] === '\n')) {
-        current.push(cell);
-        cell = '';
-        rows.push(current);
-        current = [];
-        if (ch === '\r') i++;
-      } else {
-        cell += ch;
-      }
-    }
-  }
-  if (cell || current.length > 0) {
-    current.push(cell);
-    rows.push(current);
-  }
-  return rows;
 }
 
 // KEYBOARD SHORTCUTS
@@ -8476,118 +8257,11 @@ function copyInitLink(initId) {
   });
 }
 
-const CAMPAIGN_DAY_MS = 86400000;
-const CAMPAIGN_PHASE_COLORS = { 'Brief': '#8B5CF6', 'Assets': '#F59E0B', 'Review': '#3B82F6', 'Go Live': '#10B981' };
-
-function campaignDay(dateStr) {
-  const [y, m, d] = dateStr.split('-').map(Number);
-  return Date.UTC(y, m - 1, d) / CAMPAIGN_DAY_MS;
-}
-
-function campaignMonthStart(day) {
-  const d = new Date(day * CAMPAIGN_DAY_MS);
-  return Date.UTC(d.getUTCFullYear(), d.getUTCMonth(), 1) / CAMPAIGN_DAY_MS;
-}
-
-function campaignNextMonth(day) {
-  const d = new Date(day * CAMPAIGN_DAY_MS);
-  return Date.UTC(d.getUTCFullYear(), d.getUTCMonth() + 1, 1) / CAMPAIGN_DAY_MS;
-}
-
-function channelColor(ch) {
-  return CHANNEL_COLORS[ch] || { color: '#64748B', bg: '#F1F5F9' };
-}
 
 function showCampaignTab(btn, name) {
   const page = btn.closest('.campaign-page');
   page.querySelectorAll('.cp-tab').forEach(t => t.classList.toggle('active', t === btn));
   page.querySelectorAll('.cp-panel').forEach(p => { p.hidden = p.dataset.panel !== name; });
-}
-
-function packCampaignItems(items) {
-  const rowEnds = [];
-  const placed = [...items].sort((a, b) => a.s - b.s || a.f - b.f).map(it => {
-    let row = rowEnds.findIndex(end => end + 2 < it.s);
-    if (row === -1) row = rowEnds.push(it.f) - 1;
-    else rowEnds[row] = Math.max(rowEnds[row], it.f);
-    return { ...it, row };
-  });
-  return { placed, rows: Math.max(rowEnds.length, 1) };
-}
-
-function renderCampaignGantt(init, entries) {
-  const release = calendarData.releases.find(r => r.id === init.releaseId);
-  const phases = init.phases || [];
-  const items = entries.map(e => {
-    const s = campaignDay(e.date);
-    return { e, s, f: Math.max(s, campaignDay(e.endDate || e.date)) };
-  });
-  const points = [...items.flatMap(it => [it.s, it.f]), ...phases.flatMap(p => [campaignDay(p.startDate), campaignDay(p.endDate)])];
-  if (points.length === 0) return '<p class="cp-empty">No dated entries yet.</p>';
-
-  const startD = campaignMonthStart(Math.min(...points));
-  const endD = campaignNextMonth(campaignMonthStart(Math.max(...points))) - 1;
-  const span = endD - startD + 1;
-  const pos = day => (day - startD) / span * 100;
-  const size = days => days / span * 100;
-  const lineAt = day => pos(day) + size(0.5);
-  const ROW_H = 22;
-
-  const months = [];
-  for (let d = startD; d <= endD; d = campaignNextMonth(d)) months.push(d);
-  const monthLabels = months.map(d => `<span class="cp-month-label" style="left:${pos(d)}%">${new Date(d * CAMPAIGN_DAY_MS).toLocaleDateString('en-GB', { month: 'short', year: '2-digit', timeZone: 'UTC' })}</span>`).join('');
-  const monthLines = months.slice(1).map(d => `<span class="cp-grid-line" style="left:${pos(d)}%"></span>`).join('');
-
-  const goLiveDay = release ? campaignDay(release.date) : null;
-  const goLiveIn = goLiveDay !== null && goLiveDay >= startD && goLiveDay <= endD;
-  const goLiveLine = goLiveIn ? `<span class="cp-golive" style="left:${lineAt(goLiveDay)}%"></span>` : '';
-  const goLiveTag = goLiveIn
-    ? `<span class="cp-golive-tag" style="left:${lineAt(goLiveDay)}%;${pos(goLiveDay) > 70 ? 'transform:translateX(-100%);margin-left:-6px;' : 'margin-left:6px;'}">Go live: ${escapeHTML(release.name)}</span>`
-    : '';
-  const todayDay = Math.floor(Date.now() / CAMPAIGN_DAY_MS);
-  const todayLine = todayDay >= startD && todayDay <= endD ? `<span class="cp-today" style="left:${lineAt(todayDay)}%"></span>` : '';
-  const overlays = monthLines + goLiveLine + todayLine;
-
-  let html = '<div class="cp-gantt-scroll"><div class="cp-gantt">';
-  html += `<div class="cp-lane cp-lane-head"><div class="cp-lane-label">Month</div><div class="cp-track cp-track-head">${monthLabels}${goLiveTag}</div></div>`;
-
-  if (phases.length) {
-    const phaseBars = phases.map(p => {
-      const s = campaignDay(p.startDate);
-      const f = Math.max(s, campaignDay(p.endDate));
-      const title = `${p.name}: ${formatDateShort(p.startDate)} to ${formatDateShort(p.endDate)}`;
-      return `<span class="cp-phase" style="left:${pos(s)}%;width:${size(f - s + 1)}%;background:${CAMPAIGN_PHASE_COLORS[p.name] || '#94A3B8'};" title="${escapeHTML(title)}">${escapeHTML(p.name)}</span>`;
-    }).join('');
-    html += `<div class="cp-lane"><div class="cp-lane-label">Planning</div><div class="cp-track cp-track-phase">${overlays}${phaseBars}</div></div>`;
-  }
-
-  const channelOrder = Object.keys(CHANNEL_LABELS);
-  const channels = [...new Set(items.map(it => it.e.channel).filter(Boolean))]
-    .sort((a, b) => channelOrder.indexOf(a) - channelOrder.indexOf(b));
-  channels.forEach(ch => {
-    const { placed, rows } = packCampaignItems(items.filter(it => it.e.channel === ch));
-    const cc = channelColor(ch);
-    const bars = placed.map(it => {
-      const point = it.f === it.s;
-      const top = it.row * ROW_H + (point ? 6 : 4);
-      const geom = point ? `left:${lineAt(it.s)}%;` : `left:${pos(it.s)}%;width:${size(it.f - it.s + 1)}%;`;
-      const tip = btoa(encodeURIComponent(JSON.stringify({
-        text: escapeHTML(it.e.text),
-        channel: formatChannel(ch) + (it.e.subchannel ? ' / ' + it.e.subchannel : ''),
-        owner: it.e.owner || '',
-        dates: it.e.date + (it.e.endDate ? ' to ' + it.e.endDate : ''),
-        status: it.e.status
-      })));
-      const classes = ['cp-item', `cp-${it.e.status}`, point ? 'cp-point' : '', isEditor ? 'cp-editable' : ''].join(' ');
-      const edit = isEditor ? ` onclick="openEditEntryForm('${it.e.id}','${init.id}')"` : '';
-      return `<span class="${classes}" style="${geom}top:${top}px;--c:${cc.color};" data-tooltip="${tip}" onmouseenter="showProductTooltip(event, this)" onmouseleave="hideProductTooltip()"${edit}>${point ? '' : escapeHTML(it.e.text)}</span>`;
-    }).join('');
-    html += `<div class="cp-lane"><div class="cp-lane-label"><span class="cp-dot" style="background:${cc.color}"></span>${formatChannel(ch)}<span class="cp-lane-count">${placed.length}</span></div><div class="cp-track" style="height:${rows * ROW_H + 8}px">${overlays}${bars}</div></div>`;
-  });
-
-  html += '</div></div>';
-  html += `<div class="cp-legend"><span><i class="cp-leg cp-leg-planned"></i>Planned</span><span><i class="cp-leg cp-leg-live"></i>Live</span><span><i class="cp-leg cp-leg-completed"></i>Completed</span><span><i class="cp-leg cp-leg-golive"></i>Go live</span><span><i class="cp-leg cp-leg-today"></i>Today</span></div>`;
-  return html;
 }
 
 function renderCampaignPage(init) {
@@ -8670,8 +8344,6 @@ function renderCampaignPage(init) {
   if (init.driveFacts && init.driveFacts.length > 0) overview += opCard('From the Drive folder', opList(init.driveFacts));
   overview += `</div>`;
 
-  const newEntryBtn = isEditor ? `<div style="text-align:center;margin-top:12px;"><button class="form-btn form-btn-primary" onclick="openNewEntryFormForInit('${init.id}')">+ New Entry</button></div>` : '';
-  const timeline = `<div class="campaign-section"><h3>Schedule</h3>${renderCampaignGantt(init, entries)}${newEntryBtn}</div>`;
 
   let creative = `<div class="campaign-section"><h3>Creative Gallery</h3><div class="campaign-gallery">`;
   gallery.forEach((img, idx) => {
@@ -8737,7 +8409,6 @@ function renderCampaignPage(init) {
 
   const panels = [
     { name: 'overview', label: 'Overview', content: overview },
-    { name: 'timeline', label: 'Timeline', content: timeline },
     { name: 'creative', label: 'Creative', content: creative, count: gallery.length },
     { name: 'docs', label: 'Docs &amp; results', content: docs, count: allDocs.length + initResults.length }
   ];
@@ -9137,6 +8808,89 @@ let selectedBPChannel = null;
 function selectBPChannel(channelId) {
   selectedBPChannel = channelId;
   renderBestPractices();
+}
+
+const TOUCHPOINT_STAGES = [
+  { key: 'P', label: 'Prospect', color: '#F59E0B' },
+  { key: 'A', label: 'Active', color: '#067A46' },
+  { key: 'F', label: 'Former', color: '#6366F1' }
+];
+
+const TOUCHPOINT_GROUPS = [
+  { name: 'CRM', items: [
+    { name: 'Standalone email', stages: 'PAF', desc: 'A dedicated send for messages that warrant their own moment, either because they need more attention than a BAU flow or the WIYB Newsletter can give them, or because inclusion there is blocked by technical constraints. Offers more flexibility for detail and visuals than push or SMS.', reachOut: 'Active: Mature Customer Marketing Team via the Actives Intake Form. Leads and Activation: Slack #global-activation-crm-support' },
+    { name: "What's In Your Box newsletter", stages: 'A', desc: "A recurring, relationship-building send to active customers: product news, editorial content tied to next month's menu, partnership highlights, and digital and product improvements.", platform: 'App and browser', reachOut: 'Mature Customer Marketing Team via the Actives Intake Form' },
+    { name: 'Push notification', stages: 'AF', desc: 'Time-sensitive alerts delivered when the user is outside the app, designed to bring active and former customers back in quickly. Works best for short, time-sensitive messages.', platform: 'App only', reachOut: 'Mature Customer Marketing Team via the Actives Intake Form' },
+    { name: 'SMS', stages: 'AF', desc: "The most direct and immediate channel. Use it sparingly, only for time-critical messages like cut-off reminders, delivery updates or limited-time offers, since it is the channel most likely to feel intrusive if overused.", reachOut: 'Active: Mature Customer Marketing Team via the Actives Intake Form. Leads and Activation: Slack #global-activation-crm-support' },
+    { name: 'Homepage banner', stages: 'A', desc: "The app's hero carousel for active customers, with user-initiated swipe between banners. The first 2 slots are reserved for messages that deserve top visibility, not routine promos.", platform: 'App only', reachOut: 'Mature Customer Marketing Team via the Actives Intake Form' },
+    { name: 'In-app inbox', stages: 'A', desc: "A running feed active customers can check on their own time. Good for lower-urgency content that does not need to interrupt them right away.", platform: 'App only', reachOut: 'Mature Customer Marketing Team via the Actives Intake Form' }
+  ]},
+  { name: 'In-app', items: [
+    { name: 'In-app pop-up', stages: 'A', desc: 'No longer part of the regular Actives channel mix. Reserved for critical messages only, such as delivery updates and payment errors.', platform: 'App only' },
+    { name: 'Premium widget', stages: 'A', desc: 'Drives AOV by making premium and surcharge recipes more visible and desirable. Objective: thematic premium or surcharge menu discovery and order.', platform: 'App only', usage: '1 theme per month per market (3 to 4 weeks live)', reachOut: 'Currently self-serve, managed locally' },
+    { name: 'Merchandising widget', stages: 'A', desc: 'Highlights featured recipes, themed ranges or curated product selections. Unlike the Premium widget, several can run at a time and they are not limited to premium or surcharge recipes. Objective: thematic discovery (core menus) and order.', platform: 'App only', usage: 'Can run multiple at a time', reachOut: 'Currently self-serve, managed locally' },
+    { name: 'Pre-login screen', stages: 'PAF', desc: 'Broad global campaign and product messaging. Must be a global initiative live in all markets. Copy can change by market, but the image stays the same across markets. Objective: broad brand awareness and campaign presence.', platform: 'App only', reachOut: 'Global PMM (@Smriti). See the App Pre-sign in Page Playbook' }
+  ]},
+  { name: 'External', items: [
+    { name: 'App Store (ASO)', stages: 'PF', desc: 'Drives app installs, primarily for prospects discovering the app for the first time. Also relevant for former customers searching for the app to re-download. Uses in-app events (menu expansions, seasonal menus, collaborations) and Custom Product Pages (paid Apple Ads tailored to specific campaigns).', platform: 'App Store and Google Play', reachOut: '@dilan.basak, App Store Request Calendar' },
+    { name: 'Direct mail', stages: 'AF', desc: 'Not covered in the source deck yet.' },
+    { name: 'Flyer / in-box insert', stages: 'A', desc: "A printed insert placed in the customer's delivery box, so the message reaches them in the physical box they receive. Suits offers, recipe ideas or product news.", reachOut: 'Owned and managed locally' },
+    { name: 'Call centre (outbound)', stages: 'F', desc: 'Outbound calls from the call centre to win back lapsed customers. Beyond offering discounts, use these conversations to highlight product improvements, new features and updates that address reasons for churn.', reachOut: '@Mark.Fam, Outbound Reactivations campaign brief template' },
+    { name: 'Creator Platform', stages: 'PAF', desc: 'An in-app platform where creators bring their existing recipes to HelloFresh. HelloFresh converts their videos into structured recipe cards that users can discover, save and cook in the app. Suited to chef partnership initiatives.', platform: 'App and web', reachOut: '@Kieran.Enright, Creators Recipe Platform pitch deck' },
+    { name: 'Organic social', stages: 'A', desc: 'Unpaid content on HelloFresh social channels, including posts, stories and short-form video. Showcases food inspiration, product news, customer benefits and campaign content.', reachOut: 'Managed locally' },
+    { name: 'Website banner (CRO)', stages: 'PAF', desc: 'A promotional banner on the public website, including pages visitors see when not logged in. Highlights product benefits, current campaigns or offers.', reachOut: 'CRO Intake Form' }
+  ]}
+];
+
+function renderTouchpointMap() {
+  const container = document.getElementById('touchpointView');
+  const total = TOUCHPOINT_GROUPS.reduce((n, g) => n + g.items.length, 0);
+
+  let html = '<div class="tp-container">';
+  html += '<p class="tp-intro">Every channel we use to reach prospects, active customers and former customers. Each touchpoint shows the stages it serves, what it is for, and who to contact to request it.</p>';
+  html += `<p class="tp-source">${total} touchpoints across ${TOUCHPOINT_GROUPS.length} groups. Source: <a href="https://docs.google.com/presentation/d/1Fd6P1SYRkqxJPKRg8XHmtvsdHLqM5LhiwrQ7G449sIg/edit" target="_blank" rel="noopener">HF Customer Touchpoint Map</a></p>`;
+
+  html += '<div class="tp-matrix-card"><table class="tp-matrix"><thead><tr><th>Touchpoint</th>';
+  TOUCHPOINT_STAGES.forEach(s => {
+    html += `<th class="tp-stage-head"><span class="tp-dot" style="background:${s.color}"></span>${s.label}</th>`;
+  });
+  html += '</tr></thead><tbody>';
+  TOUCHPOINT_GROUPS.forEach(g => {
+    html += `<tr class="tp-group-row"><td colspan="${TOUCHPOINT_STAGES.length + 1}">${escapeHTML(g.name)}</td></tr>`;
+    g.items.forEach(item => {
+      html += `<tr><td class="tp-name">${escapeHTML(item.name)}</td>`;
+      TOUCHPOINT_STAGES.forEach(s => {
+        html += item.stages.includes(s.key)
+          ? `<td class="tp-stage-cell"><span class="tp-dot" style="background:${s.color}" title="${s.label}" aria-label="${s.label}"></span></td>`
+          : '<td class="tp-stage-cell"><span class="tp-dot tp-dot-off"></span></td>';
+      });
+      html += '</tr>';
+    });
+  });
+  html += '</tbody></table></div>';
+
+  TOUCHPOINT_GROUPS.forEach(g => {
+    html += `<h3 class="tp-group-title">${escapeHTML(g.name)}</h3><div class="tp-grid">`;
+    g.items.forEach(item => {
+      html += '<article class="tp-card">';
+      html += `<div class="tp-card-head"><span class="tp-card-name">${escapeHTML(item.name)}</span><span class="tp-card-stages">`;
+      TOUCHPOINT_STAGES.forEach(s => {
+        if (item.stages.includes(s.key)) html += `<span class="tp-pill" style="--pill:${s.color}">${s.label}</span>`;
+      });
+      html += '</span></div>';
+      html += `<p class="tp-card-desc">${escapeHTML(item.desc)}</p>`;
+      const meta = [['Platform', item.platform], ['Usage', item.usage], ['Reach out', item.reachOut]].filter(([, v]) => v);
+      if (meta.length) {
+        html += '<dl class="tp-meta">' + meta.map(([k, v]) => `<div><dt>${k}</dt><dd>${escapeHTML(v)}</dd></div>`).join('') + '</dl>';
+      }
+      html += '</article>';
+    });
+    html += '</div>';
+  });
+
+  html += '<p class="tp-note">Paid channels collaboration model and ways of working will be shared separately.</p>';
+  html += '</div>';
+  container.innerHTML = html;
 }
 
 function renderBestPractices() {
