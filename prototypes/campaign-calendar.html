@@ -1327,6 +1327,7 @@ body {
 /* TOUCHPOINT MAP VIEW */
 .touchpoint-view {
   display: none;
+  padding-top: 24px;
 }
 
 .touchpoint-view.active {
@@ -3951,16 +3952,6 @@ body {
   color: var(--text-tertiary);
 }
 .io-owner-name { font-size: 13px; font-weight: 600; color: var(--text-primary); }
-.io-status-row { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 10px; }
-.io-status { font-size: 11px; font-weight: 700; padding: 3px 8px; border-radius: 6px; }
-.io-status-live { color: #10B981; background: #ECFDF5; }
-.io-status-planned { color: #475569; background: #F1F5F9; }
-.io-status-completed { color: #6366F1; background: #EEF2FF; }
-.io-status-stale { color: #B45309; background: #FEF3C7; }
-.io-status-none { color: #64748B; background: #F8FAFC; }
-.io-meta { font-size: 12px; color: var(--text-tertiary); }
-.io-flag { font-size: 11px; font-weight: 700; color: #B45309; }
-.cp-stale { margin: 10px 0 0; font-size: 13px; font-weight: 600; color: #B45309; }
 .io-markets { display: flex; flex-wrap: wrap; gap: 6px; }
 .io-chip {
   font-size: 11px;
@@ -4700,7 +4691,7 @@ body {
 
       <div class="sidebar-item active" data-sidebar="marketing-airtable" onclick="sidebarNav('marketing','airtable')">
         <span class="sidebar-icon">&#128279;</span>
-        <span class="sidebar-label">CRM • Actives • Airtable</span>
+        <span class="sidebar-label">CRM Actives Calendar</span>
       </div>
       <div class="sidebar-item" data-sidebar="marketing-brand-planning" onclick="sidebarNav('marketing','brand-planning')">
         <span class="sidebar-icon">&#128197;</span>
@@ -5384,7 +5375,7 @@ function sidebarNav(mode, view, skipHash) {
   if (activeItem) activeItem.classList.add('active');
 
   // Update page title
-  const viewTitles = { month: 'Month View', weekly: 'Weekly View', quarter: 'Quarterly View', year: 'Year View', airtable: 'CRM • Actives • Airtable', 'brand-planning': 'Brand Planning Calendar' };
+  const viewTitles = { month: 'Month View', weekly: 'Weekly View', quarter: 'Quarterly View', year: 'Year View', airtable: 'CRM Actives Calendar', 'brand-planning': 'Brand Planning Calendar' };
   const titles = {
     'marketing': viewTitles[view] || 'Product Marketing',
     'product': 'Product Releases',
@@ -8207,39 +8198,6 @@ function ownerName(init) {
   return init.poc && init.poc !== 'TBC' ? init.poc : 'Unassigned';
 }
 
-function todayStr() {
-  return new Date().toLocaleDateString('en-CA');
-}
-
-function entryEnd(e) {
-  return e.endDate || e.date;
-}
-
-function isStaleEntry(e, today) {
-  if (e.status === 'planned') return entryEnd(e) < today;
-  if (e.status === 'live') return Boolean(e.endDate) && e.endDate < today;
-  return false;
-}
-
-function initStatusRowHtml(init) {
-  const today = todayStr();
-  const entries = init.entries || [];
-  const live = entries.filter(e => e.status === 'live' && !isStaleEntry(e, today));
-  const upcoming = entries.filter(e => e.status === 'planned' && entryEnd(e) >= today).sort((a, b) => a.date.localeCompare(b.date));
-  const stale = entries.filter(e => isStaleEntry(e, today)).length;
-  let state;
-  if (!entries.length) state = { label: 'No entries yet', cls: 'none' };
-  else if (live.length) state = { label: 'Live', cls: 'live' };
-  else if (upcoming.length) state = { label: 'Planned', cls: 'planned' };
-  else if (stale) state = { label: 'Needs update', cls: 'stale' };
-  else state = { label: 'Completed', cls: 'completed' };
-  let html = `<div class="io-status-row"><span class="io-status io-status-${state.cls}">${state.label}</span>`;
-  html += `<span class="io-meta">${entries.length} ${entries.length === 1 ? 'entry' : 'entries'}</span>`;
-  if (upcoming.length) html += `<span class="io-meta">Next ${formatDateShort(upcoming[0].date)}</span>`;
-  if (stale) html += `<span class="io-flag">${stale} ${stale === 1 ? 'needs' : 'need'} update</span>`;
-  return html + '</div>';
-}
-
 function renderCampaignOverview(inits) {
   if (inits.length === 0) return '<div class="campaign-overview-empty">No initiatives yet.</div>';
   const markets = new Set(inits.flatMap(init => init.markets || []));
@@ -8262,7 +8220,6 @@ function renderCampaignOverview(inits) {
       <h3 class="io-card-name">${escapeHTML(init.name)}</h3>
       ${goal ? `<p class="io-card-goal">${escapeHTML(goal)}</p>` : ''}
       ${description ? `<p class="io-card-desc">${escapeHTML(description)}</p>` : ''}
-      ${initStatusRowHtml(init)}
       <div class="io-card-foot">
         <div class="io-owner">
           <span class="io-avatar">${escapeHTML(owner === 'Unassigned' ? '?' : initialsOf(owner))}</span>
@@ -8325,9 +8282,6 @@ function showCampaignTab(btn, name) {
 }
 
 function renderCampaignPage(init) {
-  const entries = init.entries || [];
-  const staleCount = entries.filter(e => isStaleEntry(e, todayStr())).length;
-  const staleNote = staleCount ? `<p class="cp-stale">${staleCount} ${staleCount === 1 ? 'entry is' : 'entries are'} past ${staleCount === 1 ? 'its' : 'their'} dates but still marked planned or live. Update the status.</p>` : '';
   const op = init.onePager || {};
   const initSlides = INITIATIVE_SLIDES[init.id] || [];
   currentSlideIndex[init.id] = 0;
@@ -8375,7 +8329,6 @@ function renderCampaignPage(init) {
           <span class="cp-chip"><b>Owner</b>${escapeHTML(ownerName(init))}</span>
           ${(init.markets || []).map(m => `<span class="cp-chip">${escapeHTML(m)}</span>`).join('')}
         </div>
-        ${staleNote}
       </div>
       <div class="cp-actions">${editBtn}<button class="cp-icon-btn" onclick="copyInitLink('${init.id}')" title="Copy direct link">&#128279;</button></div>
     </div>
