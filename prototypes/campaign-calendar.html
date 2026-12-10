@@ -3403,159 +3403,6 @@ body {
   margin-right: 6px;
 }
 
-/* MARKETS VIEW */
-.markets-view {
-  display: none;
-}
-
-.markets-view.active {
-  display: block;
-}
-
-.markets-entry-list {
-  padding: 16px 20px;
-}
-
-.markets-entry-item {
-  padding: 10px 14px;
-  border: 1px solid var(--border-light);
-  border-radius: var(--radius-sm);
-  margin-bottom: 8px;
-  display: flex;
-  align-items: center;
-  gap: 10px;
-  flex-wrap: wrap;
-}
-
-.markets-entry-item:last-child {
-  margin-bottom: 0;
-}
-
-.markets-entry-text {
-  font-size: 13px;
-  font-weight: 500;
-  color: var(--text-primary);
-  flex: 1;
-  min-width: 150px;
-}
-
-.markets-entry-subchannel {
-  font-size: 11px;
-  font-weight: 500;
-  padding: 2px 8px;
-  border-radius: 4px;
-}
-
-.markets-entry-owner {
-  font-size: 11px;
-  color: var(--text-secondary);
-}
-
-.markets-entry-dates {
-  font-size: 11px;
-  color: var(--text-tertiary);
-}
-
-.markets-no-campaigns {
-  padding: 20px;
-  text-align: center;
-  font-size: 13px;
-  color: var(--text-tertiary);
-  font-style: italic;
-}
-
-.markets-matrix-card {
-  background: white;
-  border: 1px solid var(--border);
-  border-radius: var(--radius);
-  box-shadow: var(--shadow-card);
-  overflow-x: auto;
-}
-
-.markets-matrix {
-  width: 100%;
-  border-collapse: collapse;
-  min-width: 600px;
-}
-
-.markets-matrix th,
-.markets-matrix td {
-  padding: 12px;
-  text-align: center;
-  border: 1px solid var(--border-light);
-  font-size: 13px;
-}
-
-.markets-matrix thead th {
-  font-size: 12px;
-  font-weight: 600;
-  color: var(--text-secondary);
-}
-
-.markets-matrix-poc {
-  display: block;
-  font-size: 10px;
-  font-weight: 400;
-  color: var(--text-tertiary);
-  margin-top: 2px;
-}
-
-.markets-matrix-init {
-  text-align: left;
-  padding-left: 16px;
-  font-weight: 600;
-  color: var(--text-primary);
-  white-space: nowrap;
-}
-
-.markets-matrix-init .nav-dot {
-  display: inline-block;
-  width: 8px;
-  height: 8px;
-  border-radius: 50%;
-  margin-right: 8px;
-}
-
-.markets-matrix-cell {
-  cursor: pointer;
-  color: var(--text-tertiary);
-  font-weight: 600;
-  transition: background 0.15s;
-}
-
-.markets-matrix-cell.has-campaigns {
-  color: var(--brand-green);
-  background: var(--brand-green-light);
-}
-
-.markets-matrix-cell:hover {
-  background: var(--brand-lime-light);
-}
-
-.markets-matrix-cell.selected {
-  outline: 2px solid var(--brand-green);
-  outline-offset: -2px;
-}
-
-.markets-detail-card {
-  margin-top: 24px;
-  background: white;
-  border: 1px solid var(--border);
-  border-radius: var(--radius);
-  box-shadow: var(--shadow-card);
-  overflow: hidden;
-}
-
-.markets-detail-header {
-  padding: 16px 20px;
-  border-bottom: 1px solid var(--border-light);
-  font-family: var(--font-headline);
-  font-size: 15px;
-  font-weight: 700;
-  color: var(--text-primary);
-}
-
-
 /* Responsive */
 @media (max-width: 1024px) {
   .sidebar { width: 220px; min-width: 220px; }
@@ -4709,10 +4556,6 @@ body {
         <span class="sidebar-icon">&#127912;</span>
         <span class="sidebar-label">Initiatives</span>
       </div>
-      <div class="sidebar-item" data-sidebar="markets" onclick="sidebarNav('markets')">
-        <span class="sidebar-icon">&#127760;</span>
-        <span class="sidebar-label">Local Markets</span>
-      </div>
       <div class="sidebar-item" data-sidebar="team-breakdown" onclick="sidebarNav('team-breakdown')">
         <span class="sidebar-icon">&#128101;</span>
         <span class="sidebar-label">Global Team</span>
@@ -4849,7 +4692,6 @@ body {
     <div class="product-view" id="productView"></div>
     <div class="crm-view" id="crmView"></div>
     <div class="leadership-view" id="leadershipView"></div>
-    <div class="markets-view" id="marketsView"></div>
     <div class="ask-advisor-view" id="askAdvisorView"></div>
     <div class="ask-ei-view" id="askEIView"></div>
     <div class="best-practices-view" id="bestPracticesView"></div>
@@ -5076,7 +4918,7 @@ const INLINE_CALENDAR_DATA = {"markets": ["US", "UK", "DE", "AU", "CA", "NL", "S
 // STATE
 let calendarData = null;
 let currentView = 'airtable';
-let currentMode = sessionStorage.getItem('pmmHubMode') || 'campaigns';
+let currentMode = ['markets', null].includes(sessionStorage.getItem('pmmHubMode')) ? 'campaigns' : sessionStorage.getItem('pmmHubMode');
 let currentYear = 2026;
 let currentMonth = 5; // 0-indexed, June = 5
 let weeklyStart = null; // Date object for the first Monday of the 12-week window
@@ -5248,7 +5090,7 @@ async function loadData() {
 
 function parseDeepLinkHash(hash) {
   const parts = hash.split('/').filter(Boolean);
-  const result = { mode: parts[0] || 'campaigns', view: null, init: null };
+  const result = { mode: parts[0] === 'markets' || !parts[0] ? 'campaigns' : parts[0], view: null, init: null };
   if (result.mode === 'marketing' && parts[1]) {
     result.view = parts[1];
   } else if (result.mode === 'campaigns' && parts[1]) {
@@ -5389,7 +5231,6 @@ function sidebarNav(mode, view, skipHash) {
     'product': 'Product Releases',
     'crm': 'CRM Heatmap',
     'leadership': 'Leadership Roadmap',
-    'markets': 'Local Markets',
     'team-breakdown': 'Global Team Breakdown',
     'campaigns': 'Initiatives',
     'ask-advisor': 'Ask Advisor',
@@ -5449,7 +5290,6 @@ function setMode(mode) {
   document.getElementById('productView').classList.remove('active');
   document.getElementById('crmView').classList.remove('active');
   document.getElementById('leadershipView').classList.remove('active');
-  document.getElementById('marketsView').classList.remove('active');
   document.getElementById('teamBreakdownView').classList.remove('active');
   document.getElementById('askAdvisorView').classList.remove('active');
   document.getElementById('askEIView').classList.remove('active');
@@ -5497,10 +5337,6 @@ function setMode(mode) {
     marketingOnlyEls.forEach(el => { if (el) el.style.display = 'none'; });
     navButtons.forEach(b => b.style.display = 'none');
     document.getElementById('leadershipView').classList.add('active');
-  } else if (mode === 'markets') {
-    marketingOnlyEls.forEach(el => { if (el) el.style.display = 'none'; });
-    navButtons.forEach(b => b.style.display = 'none');
-    document.getElementById('marketsView').classList.add('active');
   } else if (mode === 'ask-advisor') {
     marketingOnlyEls.forEach(el => { if (el) el.style.display = 'none'; });
     navButtons.forEach(b => b.style.display = 'none');
@@ -5734,8 +5570,6 @@ function render() {
     renderCRM();
   } else if (currentMode === 'leadership') {
     renderLeadership();
-  } else if (currentMode === 'markets') {
-    renderMarkets();
   } else {
     if (currentView === 'year') renderYear();
     else if (currentView === 'quarter') renderQuarter();
@@ -5756,10 +5590,6 @@ function updateNavLabel() {
   }
   if (currentMode === 'leadership') {
     label.textContent = currentYear + ' Roadmap';
-    return;
-  }
-  if (currentMode === 'markets') {
-    label.textContent = 'Market View';
     return;
   }
   if (currentMode === 'ask-advisor') {
@@ -7040,114 +6870,6 @@ function toggleLeadershipDetail(initId) {
   const panel = document.getElementById('leadership-detail-' + initId);
   if (!panel) return;
   panel.classList.toggle('open');
-}
-
-// MARKETS VIEW
-let selectedMarketView = null;
-
-const MARKET_POCS = {
-  'US': 'Marina Kramer',
-  'UK': 'Kieran Enright',
-  'DE': 'Marina Kramer',
-  'AU': 'Marina Zinakova',
-  'CA': 'Aqsa Mughees',
-  'NL': 'Smriti Srivastava',
-  'SE': 'Marina Zinakova',
-  'DK': 'Marina Zinakova',
-  'NO': 'Marina Zinakova',
-  'BE': 'Smriti Srivastava',
-  'AT': 'Marina Kramer',
-  'CH': 'Marina Kramer',
-  'FR': 'Isabela Martin',
-  'IE': 'Kieran Enright',
-  'NZ': 'Marina Zinakova'
-};
-
-let selectedMatrixInit = null;
-
-function renderMarkets() {
-  const container = document.getElementById('marketsView');
-  if (!calendarData) { container.innerHTML = ''; return; }
-
-  const markets = calendarData.markets;
-  if (!selectedMarketView || !markets.includes(selectedMarketView)) selectedMarketView = markets[0];
-
-  const search = document.getElementById('searchInput').value.toLowerCase();
-  const channel = document.getElementById('channelFilter').value;
-  const status = document.getElementById('statusFilter').value;
-  const owner = document.getElementById('ownerFilter').value;
-
-  function filterEntry(entry) {
-    if (channel && entry.channel !== channel) return false;
-    if (status && entry.status !== status) return false;
-    if (owner && entry.owner !== owner) return false;
-    if (search && !entry.text.toLowerCase().includes(search) && !(entry.notes || '').toLowerCase().includes(search) && !(entry.subchannel || '').toLowerCase().includes(search)) return false;
-    return true;
-  }
-
-  function entriesFor(init, market) {
-    return (init.entries || []).filter(entry =>
-      (!entry.markets || entry.markets.length === 0 || entry.markets.includes(market)) && filterEntry(entry)
-    );
-  }
-
-  let html = '<div class="markets-matrix-card"><table class="markets-matrix"><thead><tr><th>Initiative</th>';
-  markets.forEach(m => {
-    const poc = MARKET_POCS[m];
-    html += `<th>${m}${poc ? `<span class="markets-matrix-poc">${poc}</span>` : ''}</th>`;
-  });
-  html += '</tr></thead><tbody>';
-
-  calendarData.initiatives.forEach(init => {
-    html += `<tr><th class="markets-matrix-init"><span class="nav-dot" style="background:${init.color}"></span>${escapeHTML(init.name)}</th>`;
-    markets.forEach(m => {
-      const count = entriesFor(init, m).length;
-      const classes = ['markets-matrix-cell'];
-      if (count) classes.push('has-campaigns');
-      if (selectedMatrixInit === init.id && selectedMarketView === m) classes.push('selected');
-      html += `<td class="${classes.join(' ')}" onclick="selectMatrixCell('${init.id}', '${m}')">${count || '&middot;'}</td>`;
-    });
-    html += '</tr>';
-  });
-  html += '</tbody></table></div>';
-
-  const selectedInit = calendarData.initiatives.find(i => i.id === selectedMatrixInit);
-  if (selectedInit) {
-    const marketEntries = entriesFor(selectedInit, selectedMarketView).sort((a, b) => a.date.localeCompare(b.date));
-    html += '<div class="markets-detail-card">';
-    html += `<div class="markets-detail-header">${escapeHTML(selectedInit.name)} in ${selectedMarketView}</div>`;
-    if (marketEntries.length === 0) {
-      html += `<div class="markets-no-campaigns">No campaigns planned for ${selectedMarketView}</div>`;
-    } else {
-      html += '<div class="markets-entry-list">';
-      marketEntries.forEach(entry => {
-        const chColor = CHANNEL_COLORS[entry.channel] || { color: '#666', bg: '#f5f5f5' };
-        const st = STATUS_STYLES[entry.status] || STATUS_STYLES['planned'];
-        const statusLabel = entry.status.charAt(0).toUpperCase() + entry.status.slice(1);
-        const dateLabel = entry.endDate ? entry.date + ' to ' + entry.endDate : entry.date;
-        html += `<div class="markets-entry-item">
-          <span class="markets-entry-text">${escapeHTML(entry.text)}</span>
-          <span class="markets-entry-subchannel" style="background:${chColor.bg};color:${chColor.color};">${entry.subchannel || formatChannel(entry.channel)}</span>
-          <span class="modal-entry-status" style="background:${st.bg};color:${st.color};font-size:10px;">${statusLabel}</span>
-          <span class="markets-entry-owner">${entry.owner || ''}</span>
-          <span class="markets-entry-dates">${dateLabel}</span>
-        </div>`;
-      });
-      html += '</div>';
-    }
-    html += '</div>';
-  } else {
-    html += '<div class="markets-no-campaigns">Select a cell to see that initiative\'s campaigns in the market</div>';
-  }
-
-  container.innerHTML = html;
-}
-
-function selectMatrixCell(initId, market) {
-  const same = selectedMatrixInit === initId && selectedMarketView === market;
-  selectedMatrixInit = same ? null : initId;
-  selectedMarketView = market;
-  renderMarkets();
 }
 
 // MODAL
