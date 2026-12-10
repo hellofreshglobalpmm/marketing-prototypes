@@ -1974,6 +1974,14 @@ body {
   margin-top: 6px;
 }
 
+.advisor-msg.ai .advisor-list {
+  margin: 0;
+  padding-left: 18px;
+  font-size: 12px;
+  color: var(--text-secondary);
+  line-height: 1.6;
+}
+
 .advisor-msg.system {
   align-self: center;
   background: transparent;
@@ -5068,7 +5076,7 @@ const INLINE_CALENDAR_DATA = {"markets": ["US", "UK", "DE", "AU", "CA", "NL", "S
 // STATE
 let calendarData = null;
 let currentView = 'airtable';
-let currentMode = sessionStorage.getItem('pmmHubMode') || 'marketing';
+let currentMode = sessionStorage.getItem('pmmHubMode') || 'campaigns';
 let currentYear = 2026;
 let currentMonth = 5; // 0-indexed, June = 5
 let weeklyStart = null; // Date object for the first Monday of the 12-week window
@@ -5240,7 +5248,7 @@ async function loadData() {
 
 function parseDeepLinkHash(hash) {
   const parts = hash.split('/').filter(Boolean);
-  const result = { mode: parts[0] || 'marketing', view: null, init: null };
+  const result = { mode: parts[0] || 'campaigns', view: null, init: null };
   if (result.mode === 'marketing' && parts[1]) {
     result.view = parts[1];
   } else if (result.mode === 'campaigns' && parts[1]) {
@@ -9205,12 +9213,17 @@ ${bpContext || '(No best practices stored yet. Give general marketing advice.)'}
 CAMPAIGN CALENDAR CONTEXT:
 ${calendarContext}
 
+TOUCHPOINT MAP (every channel we use, with the customer stages it serves: Prospect, Active, Former):
+${getTouchpointContext()}
+
 INSTRUCTIONS:
 - Answer the user's question directly and conversationally.
 - Ground your answer in the specific best practices above. Cite which best practice supports your point.
 - If the question is about a specific channel, focus on best practices for that channel.
 - Be concise but specific. Mention timing conflicts, frequency issues, or opportunities from the calendar.
 - If the best practices don't cover the topic, say so honestly and give your best general advice.
+- If the question is about running a campaign, recommend channels and target audiences. Choose channels only from the touchpoint map, and only where the channel serves the audience stage you recommend. Respect any usage limits or restrictions noted for a channel.
+- Name each audience by stage (Prospect, Active or Former) and say who within that stage it should reach.
 
 CONVERSATION HISTORY:
 ${conversationHistory}
@@ -9219,7 +9232,9 @@ Respond in this exact JSON format:
 {
   "answer": "Your main answer (2-4 sentences, conversational)",
   "reasoning": "Brief explanation of which best practices support this (1-2 sentences)",
-  "suggestion": "Optional: what they should do instead or additionally (1 sentence, or null if not needed)"
+  "suggestion": "Optional: what they should do instead or additionally (1 sentence, or null if not needed)",
+  "channels": ["Channel name: why it fits this campaign"] or null if the question is not about a campaign,
+  "audiences": ["Prospect, Active or Former: who to target and why"] or null if the question is not about a campaign
 }`;
 
   const response = await callGemini(systemPrompt, question);
@@ -9233,8 +9248,26 @@ Respond in this exact JSON format:
   if (parsed.suggestion) {
     html += `<div class="advisor-section"><div class="advisor-section-title">Suggestion</div><div style="font-size:12px;color:var(--text-secondary);">${escapeHTML(parsed.suggestion)}</div></div>`;
   }
+  if (Array.isArray(parsed.channels) && parsed.channels.length) {
+    html += `<div class="advisor-section"><div class="advisor-section-title">Recommended channels</div><ul class="advisor-list">${parsed.channels.map(c => `<li>${escapeHTML(c)}</li>`).join('')}</ul></div>`;
+  }
+  if (Array.isArray(parsed.audiences) && parsed.audiences.length) {
+    html += `<div class="advisor-section"><div class="advisor-section-title">Target audiences</div><ul class="advisor-list">${parsed.audiences.map(a => `<li>${escapeHTML(a)}</li>`).join('')}</ul></div>`;
+  }
 
   return { text: parsed.answer, html };
+}
+
+function getTouchpointContext() {
+  const stageLabel = key => (TOUCHPOINT_STAGES.find(s => s.key === key) || {}).label || key;
+  return TOUCHPOINT_GROUPS.map(g => {
+    const lines = g.items.map(item => {
+      const stages = [...item.stages].map(stageLabel).join(', ');
+      const extras = [item.platform, item.usage, item.reachOut ? `Request via: ${item.reachOut}` : ''].filter(Boolean).join('. ');
+      return `- ${item.name} [${stages}]: ${item.desc}${extras ? ` (${extras})` : ''}`;
+    });
+    return `${g.name}\n${lines.join('\n')}`;
+  }).join('\n\n');
 }
 
 // Helper: build calendar context string for AI prompts
