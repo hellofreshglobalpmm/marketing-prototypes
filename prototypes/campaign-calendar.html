@@ -3698,14 +3698,13 @@ body {
   border-radius: 50%;
   flex-shrink: 0;
 }
-.campaigns-index-add { margin-top: 10px; color: var(--brand-green); font-weight: 600; }
+.campaigns-toolbar { display: flex; justify-content: flex-end; margin-bottom: 16px; }
 .campaigns-main { min-width: 0; }
 @media (max-width: 900px) {
   .campaigns-layout { grid-template-columns: 1fr; gap: 20px; }
   .campaigns-index { position: static; flex-direction: row; flex-wrap: wrap; gap: 6px; }
   .campaigns-index-btn { width: auto; border-left-width: 1px; border-radius: 999px; border-color: var(--border); }
   .campaigns-index-btn.active { border-color: var(--nav-c, var(--brand-green)); border-left-width: 1px; }
-  .campaigns-index-add { margin-top: 0; }
 }
 
 .campaign-page { display: none; }
@@ -3740,6 +3739,7 @@ body {
   gap: 12px;
   font: inherit;
   color: var(--text-primary);
+  text-decoration: none;
   transition: box-shadow 0.15s, transform 0.15s;
 }
 .io-card:hover { box-shadow: var(--shadow-card); transform: translateY(-1px); }
@@ -3755,6 +3755,12 @@ body {
   font-weight: 600;
   color: var(--text-primary);
   line-height: 1.5;
+  margin: 0;
+}
+.io-card-date {
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--text-tertiary);
   margin: 0;
 }
 .io-card-desc {
@@ -3817,6 +3823,9 @@ body {
   color: var(--text-secondary);
 }
 
+.cp-crumbs { font-size: 13px; color: var(--text-tertiary); margin-bottom: 12px; }
+.cp-crumbs a { color: var(--text-secondary); text-decoration: none; }
+.cp-crumbs a:hover { color: var(--brand-green); text-decoration: underline; }
 .cp-header {
   background: var(--white);
   border: 1px solid var(--border-light);
@@ -7936,7 +7945,7 @@ function renderCampaignOverview(inits) {
 
   let html = `<div class="io-intro">
     <h2>Initiatives</h2>
-    <p>This is the Product Marketing global team's working portfolio. Each initiative has a clear objective, a named owner and the markets it runs in. Use this page to find the right initiative, then open it for the one pager, creative assets and supporting documents.</p>
+    <p>Select an initiative to see its one pager, creative assets and supporting documents.</p>
     <p class="io-intro-stats">${inits.length} initiatives across ${markets.size} markets, led by ${owners.size} owners.</p>
   </div>`;
   html += '<div class="io-grid">';
@@ -7944,11 +7953,14 @@ function renderCampaignOverview(inits) {
     const goal = init.objective || init.marketingGoal || '';
     const description = init.onePager && init.onePager.positioning;
     const owner = ownerName(init);
+    const release = (calendarData.releases || []).find(r => r.id === init.releaseId);
+    const launch = release && release.date ? new Date(release.date + 'T00:00:00').toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' }) : '';
     const marketChips = (init.markets || []).map(m => `<span class="io-chip">${escapeHTML(m)}</span>`).join('');
-    html += `<button class="io-card" style="--accent:${init.color}" onclick="setCampaignPage('${init.id}')">
-      <span class="io-arrow">&rarr;</span>
+    html += `<a class="io-card" href="#campaigns/${init.id}" style="--accent:${init.color}" onclick="event.preventDefault(); setCampaignPage('${init.id}')">
+      <span class="io-arrow" aria-hidden="true">&rarr;</span>
       <h3 class="io-card-name">${escapeHTML(init.name)}</h3>
       ${goal ? `<p class="io-card-goal">${escapeHTML(goal)}</p>` : ''}
+      ${launch ? `<p class="io-card-date">Launch ${launch}</p>` : ''}
       ${description ? `<p class="io-card-desc">${escapeHTML(description)}</p>` : ''}
       <div class="io-card-foot">
         <div class="io-owner">
@@ -7957,7 +7969,7 @@ function renderCampaignOverview(inits) {
         </div>
         ${marketChips ? `<div class="io-markets">${marketChips}</div>` : ''}
       </div>
-    </button>`;
+    </a>`;
   });
   html += '</div>';
   return html;
@@ -7973,15 +7985,13 @@ function renderCampaigns() {
   inits.forEach(init => {
     index += `<button class="campaigns-index-btn${activeCampaignPage === init.id ? ' active' : ''}" style="--nav-c:${init.color}" onclick="setCampaignPage('${init.id}')"><span class="nav-dot" style="background:${init.color}"></span><span class="campaigns-index-name">${escapeHTML(init.name)}</span></button>`;
   });
-  if (isEditor) {
-    index += `<button class="campaigns-index-btn campaigns-index-add" onclick="addNewCampaign()">+ New</button>`;
-  }
   index += '</nav>';
 
   const init = inits.find(i => i.id === activeCampaignPage);
   const main = init ? renderCampaignPage(init) : renderCampaignOverview(inits);
+  const toolbar = isEditor ? `<div class="campaigns-toolbar"><button class="form-btn form-btn-primary" onclick="addNewCampaign()">+ New campaign</button></div>` : '';
 
-  container.innerHTML = `<div class="campaigns-layout">${index}<div class="campaigns-main">${main}</div></div>`;
+  container.innerHTML = `${toolbar}<div class="campaigns-layout">${index}<div class="campaigns-main">${main}</div></div>`;
 }
 
 function setCampaignPage(page) {
@@ -7992,10 +8002,9 @@ function setCampaignPage(page) {
   renderCampaigns();
 }
 
-function copyInitLink(initId) {
+function copyInitLink(initId, btn) {
   const url = window.location.origin + window.location.pathname + '#campaigns/' + initId;
   navigator.clipboard.writeText(url).then(() => {
-    const btn = event.currentTarget;
     const orig = btn.innerHTML;
     btn.innerHTML = '&#10003;';
     btn.style.color = 'var(--brand-green)';
@@ -8050,7 +8059,8 @@ function renderCampaignPage(init) {
   const initResults = campaignResults[init.id] || [];
 
   const editBtn = isEditor ? `<button class="form-btn form-btn-primary" style="font-size:12px;padding:6px 14px;white-space:nowrap;" onclick="openOnePagerForm('${init.id}')">Edit</button>` : '';
-  const header = `<div class="cp-header" style="border-top-color:${init.color}">
+  const crumbs = `<nav class="cp-crumbs" aria-label="Breadcrumb"><a href="#campaigns" onclick="event.preventDefault(); setCampaignPage(null)">All initiatives</a> &rsaquo; ${escapeHTML(init.name)}</nav>`;
+  const header = `${crumbs}<div class="cp-header" style="border-top-color:${init.color}">
     <div class="cp-header-top">
       <div>
         <h2 class="cp-title">${escapeHTML(init.name)}</h2>
@@ -8060,7 +8070,7 @@ function renderCampaignPage(init) {
           ${(init.markets || []).map(m => `<span class="cp-chip">${escapeHTML(m)}</span>`).join('')}
         </div>
       </div>
-      <div class="cp-actions">${editBtn}<button class="cp-icon-btn" onclick="copyInitLink('${init.id}')" title="Copy direct link">&#128279;</button></div>
+      <div class="cp-actions">${editBtn}<button class="cp-icon-btn" onclick="copyInitLink('${init.id}', this)" aria-label="Copy direct link" title="Copy direct link">&#128279;</button></div>
     </div>
   </div>`;
 
