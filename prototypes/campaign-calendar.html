@@ -4575,10 +4575,6 @@ body {
         <span class="sidebar-icon">&#128172;</span>
         <span class="sidebar-label">Ask Advisor</span>
       </div>
-      <div class="sidebar-item" data-sidebar="ask-ei" onclick="sidebarNav('ask-ei')">
-        <span class="sidebar-icon">&#129504;</span>
-        <span class="sidebar-label">Ask the EI</span>
-      </div>
       <div class="sidebar-divider"></div>
       <div class="sidebar-section-label">Knowledge Base</div>
       <div class="sidebar-item" data-sidebar="best-practices" onclick="sidebarNav('best-practices')">
@@ -5222,6 +5218,7 @@ function updateMarketLabel() {
 
 // SIDEBAR NAVIGATION
 function sidebarNav(mode, view, skipHash) {
+  if (mode === 'ask-ei') mode = 'campaigns';
   // Update sidebar active state
   document.querySelectorAll('.sidebar-item').forEach(item => item.classList.remove('active'));
   let selector;
