@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Campaign Calendar: How to Submit Your Campaigns</title>
+<title>PMM Hub: Getting Started</title>
 <style>
   :root {
     --green: #067A46;
@@ -12,9 +12,6 @@
     --text: #1a1a1a;
     --text-secondary: #6B7280;
     --border: #E5E7EB;
-    --purple: #7C3AED;
-    --blue: #2563EB;
-    --orange: #EA580C;
     --red: #DC2626;
   }
 
@@ -28,14 +25,9 @@
     padding: 40px 20px;
   }
 
-  .container {
-    max-width: 860px;
-    margin: 0 auto;
-  }
+  .container { max-width: 860px; margin: 0 auto; }
 
-  .header {
-    margin-bottom: 48px;
-  }
+  .header { margin-bottom: 40px; }
 
   .header h1 {
     font-size: 32px;
@@ -44,10 +36,22 @@
     letter-spacing: -0.5px;
   }
 
-  .header .subtitle {
-    font-size: 16px;
-    color: var(--text-secondary);
+  .header .subtitle { font-size: 16px; color: var(--text-secondary); }
+
+  .toc {
+    background: white;
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 20px 32px;
+    margin-bottom: 24px;
+    font-size: 14px;
   }
+
+  .toc strong { display: block; margin-bottom: 8px; }
+  .toc ol { padding-left: 20px; color: var(--text-secondary); }
+  .toc li { margin-bottom: 2px; }
+  .toc a { color: var(--green); text-decoration: none; }
+  .toc a:hover { text-decoration: underline; }
 
   .section {
     background: white;
@@ -93,14 +97,16 @@
     line-height: 1.7;
   }
 
+  .section p { margin-bottom: 8px; }
+
   .section ul, .section ol {
     padding-left: 20px;
     margin: 8px 0;
   }
 
-  .section li {
-    margin-bottom: 4px;
-  }
+  .section li { margin-bottom: 6px; }
+
+  .section li strong { color: var(--text); }
 
   .callout {
     background: var(--green-light);
@@ -112,9 +118,12 @@
     border-left: 3px solid var(--green);
   }
 
-  .callout strong {
-    display: block;
-    margin-bottom: 4px;
+  .callout strong { display: block; margin-bottom: 4px; }
+
+  .callout.warn {
+    background: #FEF2F2;
+    color: #991B1B;
+    border-left-color: var(--red);
   }
 
   table {
@@ -128,6 +137,7 @@
     padding: 10px 12px;
     text-align: left;
     border-bottom: 1px solid var(--border);
+    vertical-align: top;
   }
 
   th {
@@ -139,9 +149,8 @@
     background: #F9FAFB;
   }
 
-  td {
-    color: var(--text);
-  }
+  td { color: var(--text); }
+  td.muted { color: var(--text-secondary); }
 
   .tag {
     display: inline-block;
@@ -167,17 +176,8 @@
     padding: 12px 16px;
   }
 
-  .channel-card h4 {
-    font-size: 13px;
-    font-weight: 700;
-    margin-bottom: 4px;
-  }
-
-  .channel-card p {
-    font-size: 12px;
-    color: var(--text-secondary);
-    margin: 0;
-  }
+  .channel-card h4 { font-size: 13px; font-weight: 700; margin-bottom: 4px; }
+  .channel-card p { font-size: 12px; color: var(--text-secondary); margin: 0; }
 
   .example-box {
     background: #F9FAFB;
@@ -192,24 +192,11 @@
     white-space: pre;
   }
 
-  .status-row {
-    display: flex;
-    gap: 8px;
-    flex-wrap: wrap;
-    margin: 8px 0;
-  }
-
   .status-pill {
     padding: 4px 12px;
     border-radius: 20px;
     font-size: 12px;
     font-weight: 600;
-  }
-
-  .divider {
-    height: 1px;
-    background: var(--border);
-    margin: 24px 0;
   }
 
   .faq dt {
@@ -227,9 +214,19 @@
     margin-bottom: 12px;
   }
 
+  .kbd {
+    font-family: 'SF Mono', 'Fira Code', monospace;
+    font-size: 12px;
+    background: #F3F4F6;
+    border-radius: 4px;
+    padding: 1px 6px;
+    color: var(--text);
+  }
+
   @media (max-width: 600px) {
     .channel-grid { grid-template-columns: 1fr; }
     .section { padding: 20px; }
+    .toc { padding: 16px 20px; }
   }
 </style>
 </head>
@@ -237,348 +234,252 @@
 <div class="container">
 
 <div class="header">
-  <h1>Campaign Calendar: Intake Guide</h1>
-  <p class="subtitle">How to submit your campaigns and initiatives for the shared marketing calendar.</p>
+  <h1>PMM Hub: Getting Started</h1>
+  <p class="subtitle">How to sign in, connect your AI, use the hub, and submit your campaigns.</p>
 </div>
 
-<!-- OVERVIEW -->
-<div class="section">
-  <h2><span class="num">1</span> What You Need to Provide</h2>
-  <p>Each submission has two parts: the <strong>initiative</strong> (the campaign as a whole) and the <strong>entries</strong> (each individual touchpoint within it). You fill in one spreadsheet and share it with Kieran for import.</p>
+<div class="toc">
+  <strong>In this guide</strong>
+  <ol>
+    <li><a href="#what">What the hub gives you</a></li>
+    <li><a href="#signin">Sign in</a></li>
+    <li><a href="#ai">Connect your AI</a></li>
+    <li><a href="#use">Using the hub</a></li>
+    <li><a href="#submit">Submit a campaign</a></li>
+    <li><a href="#changes">What has changed</a></li>
+    <li><a href="#faq">Common questions</a></li>
+  </ol>
+</div>
+
+<!-- WHAT YOU GET -->
+<div class="section" id="what">
+  <h2><span class="num">1</span> What the Hub Gives You</h2>
+  <p>The PMM Hub is the shared home for Product Marketing campaigns across markets. It brings initiatives, touchpoints, best practices and AI assistants into one place.</p>
+
+  <table>
+    <thead>
+      <tr><th>Section</th><th>What you get</th></tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><strong>Initiatives</strong></td>
+        <td>Every campaign with its owner, objective, markets, product release, one pager, touchpoints, creative assets and documents. This is the view the hub opens on.</td>
+      </tr>
+      <tr>
+        <td><strong>Touchpoint Map</strong></td>
+        <td>A matrix of touchpoints across channels, so you can see where audiences are covered and where planned activity overlaps.</td>
+      </tr>
+      <tr>
+        <td><strong>Best Practices</strong></td>
+        <td>Guidance organised by channel (CRM, Paid, Organic, Web, App Store and more), with the source for each point.</td>
+      </tr>
+      <tr>
+        <td><strong>Ask Advisor</strong></td>
+        <td>A chat for campaign planning questions. It answers using your team's best practices, the Touchpoint Map and recent calendar entries.</td>
+      </tr>
+      <tr>
+        <td><strong>Ask the EI</strong></td>
+        <td>A chat for questions about the Efficient Inspired audience, grounded in the "Behind the Screen" research (2024).</td>
+      </tr>
+      <tr>
+        <td><strong>CRM Actives Calendar and Brand Planning Calendar</strong></td>
+        <td>Embedded Airtable views for CRM activity and brand planning.</td>
+      </tr>
+      <tr>
+        <td><strong>Global Team</strong></td>
+        <td>The global team breakdown.</td>
+      </tr>
+    </tbody>
+  </table>
+</div>
+
+<!-- SIGN IN -->
+<div class="section" id="signin">
+  <h2><span class="num">2</span> Sign In</h2>
+  <ol>
+    <li>Open <a href="campaign-calendar.html">the PMM Hub</a>.</li>
+    <li>Enter your HelloFresh email address. It must use a HelloFresh domain, such as @hellofresh.com or @hellofresh.de.</li>
+    <li>You can view everything straight away. Editors can also add and change entries.</li>
+  </ol>
 
   <div class="callout">
-    <strong>One row = one touchpoint.</strong>
-    A 3 day email drip with one creative brief = 1 row with a start and end date. Three separate emails with different content = 3 rows.
+    <strong>Editor access</strong>
+    Editors are Kieran, Marina Z, Isabela and Domi. If you need editor access, ask Kieran.
   </div>
 
-  <p>You can submit one initiative or your full quarter in a single sheet. Group entries by initiative.</p>
+  <p>To sign out, use the <span class="kbd">Sign Out</span> button at the bottom of the sidebar.</p>
 </div>
 
-<!-- INITIATIVE INFO -->
-<div class="section">
-  <h2><span class="num">2</span> Initiative Level Information</h2>
-  <p>This is the "parent" information that applies to all entries underneath it. Fill these in on the first row of each initiative.</p>
+<!-- CONNECT AI -->
+<div class="section" id="ai">
+  <h2><span class="num">3</span> Connect Your AI</h2>
+  <p>Ask Advisor and Ask the EI run on Google Gemini. You add your own Gemini API key once, and the hub stores it in your browser.</p>
 
-  <table>
-    <thead>
-      <tr><th>Field</th><th>Required</th><th>Description</th><th>Example</th></tr>
-    </thead>
-    <tbody>
-      <tr>
-        <td><strong>Initiative Name</strong></td>
-        <td><span class="tag tag-required">Required</span></td>
-        <td>The name of your campaign or initiative</td>
-        <td>Summer Campaign, Rewards Launch, Win-back Q3</td>
-      </tr>
-      <tr>
-        <td><strong>Point of Contact</strong></td>
-        <td><span class="tag tag-required">Required</span></td>
-        <td>Who owns this initiative overall</td>
-        <td>Your name</td>
-      </tr>
-      <tr>
-        <td><strong>Objective</strong></td>
-        <td><span class="tag tag-required">Required</span></td>
-        <td>One sentence describing what this initiative aims to achieve</td>
-        <td>"Drive reactivation and trial through seasonal summer messaging"</td>
-      </tr>
-      <tr>
-        <td><strong>Product Release</strong></td>
-        <td><span class="tag tag-optional">Optional</span></td>
-        <td>If this campaign supports a product release, specify which one. This links your campaign to the Product view so stakeholders can see coverage.</td>
-        <td>See release list below</td>
-      </tr>
-      <tr>
-        <td><strong>Markets</strong></td>
-        <td><span class="tag tag-required">Required</span></td>
-        <td>Which markets this initiative applies to (comma separated)</td>
-        <td>US, UK, DE, AU, CA</td>
-      </tr>
-      <tr>
-        <td><strong>Jira Epic</strong></td>
-        <td><span class="tag tag-optional">Optional</span></td>
-        <td>The Jira epic or ticket ID for the creative request covering this initiative. All entries below will inherit this link.</td>
-        <td>CREA-456 or full Jira URL</td>
-      </tr>
-      <tr>
-        <td><strong>Airtable Link</strong></td>
-        <td><span class="tag tag-optional">Optional</span></td>
-        <td>Airtable view or record URL for CRM tracking. Inherited by all entries below.</td>
-        <td>Full Airtable URL</td>
-      </tr>
-    </tbody>
-  </table>
-
-  <h3>Current Product Releases</h3>
-  <p>If your initiative supports one of these releases, use the exact name below:</p>
-  <table>
-    <thead>
-      <tr><th>Release Name</th><th>Date</th><th>Markets</th></tr>
-    </thead>
-    <tbody>
-      <tr><td>Cookbook v2.0</td><td>2026-03-10</td><td>US, UK, AU, CA</td></tr>
-      <tr><td>Rewards 2.0 Beta</td><td>2026-04-21</td><td>US</td></tr>
-      <tr><td>Rewards 2.0 GA</td><td>2026-06-16</td><td>US, UK, DE, AU, CA</td></tr>
-      <tr><td>Summer Menu Refresh</td><td>2026-07-01</td><td>All markets</td></tr>
-      <tr><td>Meal Planner v3</td><td>2026-08-18</td><td>US, UK, AU</td></tr>
-      <tr><td>Cookbook Expansion</td><td>2026-09-15</td><td>US, UK, DE, AU, CA</td></tr>
-      <tr><td>Holiday Collection</td><td>2026-11-01</td><td>All markets</td></tr>
-    </tbody>
-  </table>
+  <h3>Steps</h3>
+  <ol>
+    <li>Go to <a href="https://aistudio.google.com/app/apikey" target="_blank">Google AI Studio</a> and sign in with your Google account.</li>
+    <li>Create an API key and copy it.</li>
+    <li>In the hub sidebar, under <strong>Resources</strong>, click <strong>AI Settings</strong>.</li>
+    <li>Paste the key into the <strong>Google Gemini API Key</strong> field and click <strong>Save</strong>.</li>
+    <li>Check the status line. It should read <strong>Connected (API key stored locally)</strong>.</li>
+    <li>Test it. Open <strong>Ask Advisor</strong> under AI Tools and ask a question such as "What should I check before a flash sale?"</li>
+  </ol>
 
   <div class="callout">
-    <strong>Don't see your release listed?</strong>
-    If your campaign supports a release not shown here, include the release name, launch date, short description, and which markets it applies to. Kieran will add it to the calendar.
+    <strong>Keep your key private</strong>
+    The key is stored only in the browser you used to save it. It is sent only to Google when you ask a question. Do not paste it into Slack, email or a document. On a new browser or device, repeat these steps.
   </div>
+
+  <h3>If it is not working</h3>
+  <ul>
+    <li><strong>"No API key configured" appears:</strong> open AI Settings and save the key again.</li>
+    <li><strong>The answer is generic:</strong> Ask Advisor answers from stored best practices. Check the Best Practices page for your channel and add what is missing.</li>
+    <li><strong>An error mentions Google:</strong> copy the message and send it to Kieran. The key or its quota may need checking in Google AI Studio.</li>
+  </ul>
 </div>
 
-<!-- ENTRY INFO -->
-<div class="section">
-  <h2><span class="num">3</span> Entry Level Information (Per Touchpoint)</h2>
-  <p>Each row after the initiative header represents one campaign touchpoint. Fill in the following for each.</p>
+<!-- USING THE HUB -->
+<div class="section" id="use">
+  <h2><span class="num">4</span> Using the Hub</h2>
+  <p>Most people will use the hub in this order:</p>
+  <ol>
+    <li><strong>Initiatives.</strong> Open an initiative to see its objective, markets, one pager, touchpoints, assets and documents. Check what is already planned before you start something new.</li>
+    <li><strong>Touchpoint Map.</strong> Look at the channel coverage for your audience before you add a touchpoint.</li>
+    <li><strong>Best Practices.</strong> Pick the channel you are working in and read the guidance.</li>
+    <li><strong>Ask Advisor.</strong> Test a plan before you share it. Ask it about timing, channel mix or overlap with other activity.</li>
+    <li><strong>Ask the EI.</strong> Test an idea against the Efficient Inspired research, for example "Will a flash sale resonate with EIs?"</li>
+    <li><strong>Export data.</strong> Editors use this to share changes (see section 5).</li>
+  </ol>
+</div>
 
+<!-- SUBMIT -->
+<div class="section" id="submit">
+  <h2><span class="num">5</span> Submit a Campaign</h2>
+  <p>Every campaign has two parts. The <strong>initiative</strong> is the campaign as a whole. The <strong>entries</strong> are the individual touchpoints inside it.</p>
+
+  <div class="callout">
+    <strong>One entry = one touchpoint.</strong>
+    A 3 day email drip with one creative brief is one entry with a start and end date. Three separate emails with different content are three entries.
+  </div>
+
+  <h3>Route A: Editors add entries in the hub</h3>
+  <ol>
+    <li>Sign in with your editor email.</li>
+    <li>Click <strong>+ Add Entry</strong> and fill in the fields listed below.</li>
+    <li>Save. The entry appears on your screen straight away.</li>
+    <li>Click <strong>Export data</strong> in the sidebar. This downloads <span class="kbd">calendar-data.json</span>.</li>
+    <li>Send the file to Kieran. He merges it into the hub so the whole team sees it.</li>
+  </ol>
+  <div class="callout warn">
+    <strong>Your edits live in this browser until they are merged</strong>
+    Changes are saved only in the browser you made them in. Clearing browser data loses them, so export after each session.
+  </div>
+
+  <h3>Route B: Everyone else</h3>
+  <ol>
+    <li>Download the <a href="campaign-calendar-template.csv">campaign template</a> (CSV).</li>
+    <li>Fill in one row per entry, grouping rows by initiative. Use the column order shown below.</li>
+    <li>Send the file to Kieran.</li>
+  </ol>
+  <p>The hub no longer has a CSV upload, so Kieran adds your rows for you.</p>
+
+  <h3>Fields</h3>
   <table>
     <thead>
-      <tr><th>Field</th><th>Required</th><th>Description</th><th>Example</th></tr>
+      <tr><th>Field</th><th>Required</th><th>What to enter</th></tr>
     </thead>
     <tbody>
-      <tr>
-        <td><strong>Entry Text</strong></td>
-        <td><span class="tag tag-required">Required</span></td>
-        <td>Short description of this specific touchpoint</td>
-        <td>"Launch email sequence", "Meta prospecting broad", "IG teaser reel"</td>
-      </tr>
-      <tr>
-        <td><strong>Channel</strong></td>
-        <td><span class="tag tag-required">Required</span></td>
-        <td>Primary channel category (see list below)</td>
-        <td>CRM, Paid, Organic</td>
-      </tr>
-      <tr>
-        <td><strong>Subchannel</strong></td>
-        <td><span class="tag tag-required">Required</span></td>
-        <td>Specific channel type (see list below)</td>
-        <td>Email, Push, Meta, IG</td>
-      </tr>
-      <tr>
-        <td><strong>Owner</strong></td>
-        <td><span class="tag tag-required">Required</span></td>
-        <td>Who is responsible for this entry</td>
-        <td>Marina K, Domi, Isabela</td>
-      </tr>
-      <tr>
-        <td><strong>Start Date</strong></td>
-        <td><span class="tag tag-required">Required</span></td>
-        <td>When this entry goes live (YYYY-MM-DD format)</td>
-        <td>2026-06-02</td>
-      </tr>
-      <tr>
-        <td><strong>End Date</strong></td>
-        <td><span class="tag tag-optional">Optional</span></td>
-        <td>When this entry ends. Leave blank for single day sends.</td>
-        <td>2026-06-15</td>
-      </tr>
-      <tr>
-        <td><strong>Status</strong></td>
-        <td><span class="tag tag-required">Required</span></td>
-        <td>Current status (see definitions below)</td>
-        <td>Planned, In Progress, Live, Completed</td>
-      </tr>
-      <tr>
-        <td><strong>Markets</strong></td>
-        <td><span class="tag tag-required">Required</span></td>
-        <td>Which markets this entry targets (comma separated). Write "All" if it runs in every market.</td>
-        <td>US, UK, DE</td>
-      </tr>
-      <tr>
-        <td><strong>Notes</strong></td>
-        <td><span class="tag tag-optional">Optional</span></td>
-        <td>Any additional context (audience, creative direction, dependencies)</td>
-        <td>"Active subs, all markets. 3 day drip."</td>
-      </tr>
-      <tr>
-        <td><strong>Jira Ticket</strong></td>
-        <td><span class="tag tag-optional">Optional</span></td>
-        <td>Entry specific creative ticket (overrides the initiative epic)</td>
-        <td>CREA-457</td>
-      </tr>
-      <tr>
-        <td><strong>Airtable Link</strong></td>
-        <td><span class="tag tag-optional">Optional</span></td>
-        <td>Entry specific Airtable record (overrides the initiative link)</td>
-        <td>Full Airtable URL</td>
-      </tr>
+      <tr><td><strong>Initiative Name</strong></td><td><span class="tag tag-required">Required</span></td><td>The campaign name, for example "Summer Campaign"</td></tr>
+      <tr><td><strong>Point of Contact</strong></td><td><span class="tag tag-required">Required</span></td><td>Who owns the initiative overall</td></tr>
+      <tr><td><strong>Objective</strong></td><td><span class="tag tag-required">Required</span></td><td>One sentence on what the initiative aims to achieve</td></tr>
+      <tr><td><strong>Release</strong></td><td><span class="tag tag-optional">Optional</span></td><td>Use the exact release name shown in Initiatives. If yours is missing, send the name, launch date, description and markets to Kieran.</td></tr>
+      <tr><td><strong>Entry Text</strong></td><td><span class="tag tag-required">Required</span></td><td>Short description of the touchpoint, for example "Launch email sequence"</td></tr>
+      <tr><td><strong>Channel</strong></td><td><span class="tag tag-required">Required</span></td><td>One of the channels below</td></tr>
+      <tr><td><strong>Subchannel</strong></td><td><span class="tag tag-required">Required</span></td><td>One of the subchannels below</td></tr>
+      <tr><td><strong>Owner</strong></td><td><span class="tag tag-required">Required</span></td><td>Who is responsible for the entry</td></tr>
+      <tr><td><strong>Start Date</strong></td><td><span class="tag tag-required">Required</span></td><td>When the entry goes live, in YYYY-MM-DD format</td></tr>
+      <tr><td><strong>End Date</strong></td><td><span class="tag tag-optional">Optional</span></td><td>When it ends. Leave blank for a single day.</td></tr>
+      <tr><td><strong>Status</strong></td><td><span class="tag tag-required">Required</span></td><td>Planned, In Progress, Live or Completed</td></tr>
+      <tr><td><strong>Markets</strong></td><td><span class="tag tag-required">Required</span></td><td>Comma separated country codes, or "All"</td></tr>
+      <tr><td><strong>Jira Ticket</strong></td><td><span class="tag tag-optional">Optional</span></td><td>Creative ticket for this entry, for example CREA-457. Overrides the initiative ticket.</td></tr>
+      <tr><td><strong>Airtable Link</strong></td><td><span class="tag tag-optional">Optional</span></td><td>Airtable record for this entry. Overrides the initiative link.</td></tr>
+      <tr><td><strong>Notes</strong></td><td><span class="tag tag-optional">Optional</span></td><td>Audience, creative direction, dependencies</td></tr>
     </tbody>
   </table>
-</div>
 
-<!-- CHANNELS -->
-<div class="section">
-  <h2><span class="num">4</span> Channels and Subchannels</h2>
-  <p>Use one of the following channel/subchannel combinations. If you need a new one added, let Kieran know.</p>
-
+  <h3>Channels and subchannels</h3>
   <div class="channel-grid">
-    <div class="channel-card">
-      <h4>CRM</h4>
-      <p>Email, Push, In-App, Inbox, SMS</p>
-    </div>
-    <div class="channel-card">
-      <h4>Paid</h4>
-      <p>Meta, Display, Search, TikTok</p>
-    </div>
-    <div class="channel-card">
-      <h4>Organic</h4>
-      <p>IG, TikTok, FB, YouTube, Twitter</p>
-    </div>
-    <div class="channel-card">
-      <h4>Influencers</h4>
-      <p>Campaign, Gifting, Affiliate</p>
-    </div>
-    <div class="channel-card">
-      <h4>Web</h4>
-      <p>Landing page, Homepage, Blog</p>
-    </div>
-    <div class="channel-card">
-      <h4>App Store</h4>
-      <p>Custom page, BAU, Featuring</p>
-    </div>
-    <div class="channel-card">
-      <h4>Print</h4>
-      <p>Flyer, Insert, Packaging</p>
-    </div>
+    <div class="channel-card"><h4>CRM</h4><p>Email, Push, In-App, Inbox, SMS</p></div>
+    <div class="channel-card"><h4>Paid</h4><p>Meta, Display, Search, TikTok</p></div>
+    <div class="channel-card"><h4>Organic</h4><p>IG, TikTok, FB, YouTube, Twitter</p></div>
+    <div class="channel-card"><h4>Influencers</h4><p>Campaign, Gifting, Affiliate</p></div>
+    <div class="channel-card"><h4>Web</h4><p>Landing page, Homepage, Blog</p></div>
+    <div class="channel-card"><h4>App Store</h4><p>Custom page, BAU, Featuring</p></div>
+    <div class="channel-card"><h4>Print</h4><p>Flyer, Insert, Packaging</p></div>
   </div>
-</div>
 
-<!-- STATUSES -->
-<div class="section">
-  <h2><span class="num">5</span> Status Definitions</h2>
-  <p>Set the current status for each entry. Please keep these up to date as your campaigns progress.</p>
-
+  <h3>Statuses</h3>
   <table>
     <thead>
-      <tr><th>Status</th><th>When to Use</th></tr>
+      <tr><th>Status</th><th>When to use</th></tr>
     </thead>
     <tbody>
-      <tr>
-        <td><span class="status-pill" style="background:#F1F5F9;color:#94A3B8;">Planned</span></td>
-        <td>Entry is confirmed but work has not started</td>
-      </tr>
-      <tr>
-        <td><span class="status-pill" style="background:#FFFBEB;color:#F59E0B;">In Progress</span></td>
-        <td>Creative, copy, or setup is actively being worked on</td>
-      </tr>
-      <tr>
-        <td><span class="status-pill" style="background:#ECFDF5;color:#10B981;">Live</span></td>
-        <td>Entry is currently running in market</td>
-      </tr>
-      <tr>
-        <td><span class="status-pill" style="background:#EEF2FF;color:#6366F1;">Completed</span></td>
-        <td>Entry has finished running</td>
-      </tr>
+      <tr><td><span class="status-pill" style="background:#F1F5F9;color:#94A3B8;">Planned</span></td><td>Confirmed, work has not started</td></tr>
+      <tr><td><span class="status-pill" style="background:#FFFBEB;color:#F59E0B;">In Progress</span></td><td>Creative, copy or setup is being worked on</td></tr>
+      <tr><td><span class="status-pill" style="background:#ECFDF5;color:#10B981;">Live</span></td><td>Running in market now</td></tr>
+      <tr><td><span class="status-pill" style="background:#EEF2FF;color:#6366F1;">Completed</span></td><td>Finished running</td></tr>
     </tbody>
   </table>
-</div>
 
-<!-- MARKETS -->
-<div class="section">
-  <h2><span class="num">6</span> Market Codes</h2>
-  <p>Use the two letter codes below. Separate multiple markets with commas. Write "All" if the entry runs in every market.</p>
+  <h3>Market codes</h3>
+  <p>US, UK, DE, AU, CA, NL, SE, DK, NO, BE, AT, CH, FR, IE, NZ. Write "All" if the entry runs in every market.</p>
 
-  <table>
-    <thead>
-      <tr><th>Code</th><th>Country</th><th>Code</th><th>Country</th></tr>
-    </thead>
-    <tbody>
-      <tr><td>US</td><td>United States</td><td>NL</td><td>Netherlands</td></tr>
-      <tr><td>UK</td><td>United Kingdom</td><td>SE</td><td>Sweden</td></tr>
-      <tr><td>DE</td><td>Germany</td><td>DK</td><td>Denmark</td></tr>
-      <tr><td>AU</td><td>Australia</td><td>NO</td><td>Norway</td></tr>
-      <tr><td>CA</td><td>Canada</td><td>BE</td><td>Belgium</td></tr>
-      <tr><td>AT</td><td>Austria</td><td>FR</td><td>France</td></tr>
-      <tr><td>CH</td><td>Switzerland</td><td>IE</td><td>Ireland</td></tr>
-      <tr><td>NZ</td><td>New Zealand</td><td></td><td></td></tr>
-    </tbody>
-  </table>
-</div>
-
-<!-- CSV TEMPLATE -->
-<div class="section">
-  <h2><span class="num">7</span> The Spreadsheet Template</h2>
-  <p>Copy the template below into a Google Sheet (or download the CSV). Fill in one row per entry, grouping by initiative.</p>
-
-  <h3>Column Order</h3>
-  <div class="example-box">Initiative Name, Initiative POC, Initiative Objective, Release Link, Entry Text, Channel, Subchannel, Owner, Start Date, End Date, Status, Markets, Notes, Jira Link, Airtable Link</div>
-
-  <h3>Example: Summer Campaign (4 entries)</h3>
-  <div class="example-box">Summer Campaign,Kieran,Drive reactivation and trial through seasonal summer messaging,Summer Menu Refresh,Launch email sequence,CRM,Email,Marina K,2026-06-02,2026-06-04,Planned,"US, UK, DE, AU, CA",Active subs. 3 day drip.,CREA-456,https://airtable.com/appXXX/tblYYY
-Summer Campaign,,,,Welcome push,CRM,Push,Marina K,2026-06-02,,Planned,"US, UK, DE, AU, CA",New joiners W22,CREA-457,
-Summer Campaign,,,,Teaser reel,Organic,IG,Isabela,2026-06-03,,Planned,"US, UK, DE, AU, CA",,CREA-458,
-Summer Campaign,,,,Prospecting (broad),Paid,Meta,Domi,2026-06-02,2026-06-15,Planned,"US, UK, DE",3 creatives broad targeting,CREA-460,</div>
+  <h3>Column order for the template</h3>
+  <div class="example-box">Initiative Name, Point of Contact, Objective, Release, Entry Text, Channel, Subchannel, Owner, Start Date, End Date, Status, Markets, Notes, Jira Ticket, Airtable Link</div>
 
   <div class="callout">
-    <strong>How inheritance works:</strong>
-    Fill columns A through D (Initiative Name, POC, Objective, Release) on the first row of each initiative. On subsequent rows for the same initiative, you can leave them blank or repeat them. The Jira Link on the first row becomes the epic link for the whole initiative. Individual entry rows can override with their own ticket.
+    <strong>How initiative details carry down</strong>
+    Fill in the initiative columns on the first row of each initiative. Later rows for the same initiative can leave them blank. The Jira ticket on the first row is the epic for the whole initiative.
   </div>
 </div>
 
-<!-- HOW TO SUBMIT -->
-<div class="section">
-  <h2><span class="num">8</span> How to Submit</h2>
-
-  <h3>Option A: Google Sheet (recommended)</h3>
-  <ol>
-    <li>Open a new Google Sheet</li>
-    <li>Use the column headers from the template above as your first row</li>
-    <li>Fill in your initiative and entries</li>
-    <li>Share the sheet with Kieran</li>
-  </ol>
-
-  <h3>Option B: CSV Upload</h3>
-  <ol>
-    <li>Fill in the CSV template file</li>
-    <li>Open the Campaign Calendar</li>
-    <li>Click the upload icon (top right) to import your CSV directly</li>
-  </ol>
-
-  <h3>Option C: Give it to Claude</h3>
-  <ol>
-    <li>Fill in the spreadsheet or CSV</li>
-    <li>Upload the file to Claude with the prompt: "Please import this into the campaign calendar"</li>
-    <li>Claude will validate the data and update the calendar JSON</li>
-  </ol>
+<!-- CHANGES -->
+<div class="section" id="changes">
+  <h2><span class="num">6</span> What Has Changed</h2>
+  <ul>
+    <li><strong>Initiatives opens first.</strong> The hub now lands on Initiatives.</li>
+    <li><strong>CSV upload removed.</strong> Use the template and send it to Kieran, or export your edits as an editor.</li>
+    <li><strong>Local Markets tab removed.</strong> It no longer appears in the sidebar.</li>
+    <li><strong>Ask Advisor uses the Touchpoint Map.</strong> Questions about coverage and overlap get a more useful answer.</li>
+    <li><strong>Ask the EI added.</strong> Audience questions are answered from the research under AI Tools.</li>
+  </ul>
 </div>
 
 <!-- FAQ -->
-<div class="section">
+<div class="section" id="faq">
   <h2>Common Questions</h2>
 
   <dl class="faq">
-    <dt>How do I log a multi day campaign (e.g. a paid flight running June 2 to June 15)?</dt>
-    <dd>Use the Start Date and End Date columns. One row covers the entire flight.</dd>
+    <dt>I can't add or edit entries. Why?</dt>
+    <dd>Only editors can change entries. Ask Kieran if you need editor access, or send your entries using the template.</dd>
 
-    <dt>How do I log a 3 email drip with one creative brief?</dt>
-    <dd>One row, with Start Date as day 1 and End Date as day 3. The single Jira ticket covers all three.</dd>
+    <dt>My changes disappeared.</dt>
+    <dd>Edits are saved in the browser where you made them. Export them with Export data and send the file to Kieran. Clearing browser data or switching browsers removes unexported edits.</dd>
 
-    <dt>What if I have 3 separate emails with different content?</dt>
-    <dd>Three rows, each with its own date, text description, and (optionally) its own Jira ticket.</dd>
+    <dt>Ask Advisor says there is no key.</dt>
+    <dd>Open AI Settings in the sidebar and save your Google Gemini API key. See section 3.</dd>
 
-    <dt>My campaign doesn't relate to a product release. What do I put?</dt>
-    <dd>Leave the Release Link column blank. Your initiative will still appear in the Product Marketing, CRM, Leadership, and Markets views.</dd>
+    <dt>Can I use a different AI tool?</dt>
+    <dd>No. Ask Advisor and Ask the EI use Google Gemini only.</dd>
 
-    <dt>What if my release isn't listed?</dt>
-    <dd>Include the release name, launch date, description, and markets in your submission. Kieran will add it to the system.</dd>
+    <dt>Where is my key stored, and who can see it?</dt>
+    <dd>Only in your browser. The hub sends it to Google when you ask a question and nowhere else.</dd>
 
-    <dt>Can I update my entries after submitting?</dt>
-    <dd>Yes. If you have editor access, you can click any entry in the calendar to edit it directly. Otherwise, share an updated sheet with Kieran.</dd>
-
-    <dt>How do I get editor access?</dt>
-    <dd>Ask Kieran. You'll log in with your email on the calendar page.</dd>
-
-    <dt>What views will my data appear in?</dt>
-    <dd>All views: Product Marketing (year/month/week), Product (if linked to a release), CRM (if channel is CRM), Leadership (all initiatives), and Markets (filtered by country).</dd>
+    <dt>My release isn't listed.</dt>
+    <dd>Send Kieran the release name, launch date, short description and markets. He will add it.</dd>
 
     <dt>Do I need to keep statuses updated?</dt>
-    <dd>Yes, please. The CRM and Leadership views rely on accurate status data to show what is active, what is coming, and what has completed.</dd>
+    <dd>Yes. Current statuses show what is live, what is coming and what has finished.</dd>
   </dl>
 </div>
 
