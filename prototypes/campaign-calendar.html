@@ -306,11 +306,6 @@ body {
   padding-left: 12px;
 }
 
-.sidebar-init-tree .sidebar-item {
-  padding: 7px 20px 7px 34px;
-  font-size: 12px;
-}
-
 .sidebar-divider {
   height: 1px;
   background: var(--border-light);
@@ -3703,6 +3698,15 @@ body {
   border-radius: 50%;
   flex-shrink: 0;
 }
+.campaigns-index-btn.nested { padding-left: 24px; }
+.campaigns-index-group {
+  padding: 12px 12px 4px;
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--text-tertiary);
+}
 .campaigns-toolbar { display: flex; justify-content: flex-end; margin-bottom: 16px; }
 .campaigns-main { min-width: 0; }
 @media (max-width: 900px) {
@@ -4570,7 +4574,6 @@ body {
         <span class="sidebar-icon">&#127912;</span>
         <span class="sidebar-label">Initiatives</span>
       </div>
-      <div class="sidebar-init-tree" id="sidebarInitTree"></div>
       <div class="sidebar-item" data-sidebar="team-breakdown" onclick="sidebarNav('team-breakdown')">
         <span class="sidebar-icon">&#128101;</span>
         <span class="sidebar-label">Global Team</span>
@@ -5185,38 +5188,6 @@ function buildInitTabs() {
     html += `<button class="init-tab" data-init="${init.id}" onclick="setInitiative('${init.id}')" style="border-color: ${init.color}30;">${init.name}</button>`;
   });
   container.innerHTML = html;
-  buildInitTree();
-}
-
-function buildInitTree() {
-  const byId = Object.fromEntries(calendarData.initiatives.map(i => [i.id, i]));
-  document.getElementById('sidebarInitTree').innerHTML = INIT_CATEGORIES.map(cat => `
-    <div class="sidebar-group">
-      <div class="sidebar-group-header" onclick="toggleInitCategory(this)">
-        <span>${cat.name}</span>
-        <span class="group-chevron expanded">&#9660;</span>
-      </div>
-      <div class="sidebar-group-items">
-        ${cat.children.filter(id => byId[id]).map(id => `
-          <div class="sidebar-item" data-init="${id}" onclick="sidebarInitSelect('${id}')">
-            <span class="sidebar-label">${byId[id].name}</span>
-          </div>`).join('')}
-      </div>
-    </div>`).join('');
-}
-
-function toggleInitCategory(header) {
-  const items = header.nextElementSibling;
-  items.hidden = !items.hidden;
-  header.querySelector('.group-chevron').classList.toggle('expanded', !items.hidden);
-}
-
-function sidebarInitSelect(id) {
-  sidebarNav('campaigns');
-  setInitiative(id);
-  document.querySelectorAll('#sidebarInitTree .sidebar-item').forEach(item => {
-    item.classList.toggle('active', item.dataset.init === id);
-  });
 }
 
 function buildProgressRing(pct, color) {
@@ -8039,10 +8010,20 @@ function renderCampaigns() {
   const container = document.getElementById('campaignsView');
   const inits = calendarData.initiatives;
 
+  const byId = Object.fromEntries(inits.map(i => [i.id, i]));
+  const groupedIds = new Set(INIT_CATEGORIES.flatMap(cat => cat.children));
+  const indexBtn = (init, nested) => `<button class="campaigns-index-btn${nested ? ' nested' : ''}${activeCampaignPage === init.id ? ' active' : ''}" style="--nav-c:${init.color}" onclick="setCampaignPage('${init.id}')"><span class="nav-dot" style="background:${init.color}"></span><span class="campaigns-index-name">${escapeHTML(init.name)}</span></button>`;
+
   let index = `<nav class="campaigns-index">`;
   index += `<button class="campaigns-index-btn${!activeCampaignPage ? ' active' : ''}" style="--nav-c:var(--brand-green)" onclick="setCampaignPage(null)"><span class="campaigns-index-name">All initiatives</span></button>`;
-  inits.forEach(init => {
-    index += `<button class="campaigns-index-btn${activeCampaignPage === init.id ? ' active' : ''}" style="--nav-c:${init.color}" onclick="setCampaignPage('${init.id}')"><span class="nav-dot" style="background:${init.color}"></span><span class="campaigns-index-name">${escapeHTML(init.name)}</span></button>`;
+  inits.filter(init => !groupedIds.has(init.id)).forEach(init => {
+    index += indexBtn(init, false);
+  });
+  INIT_CATEGORIES.forEach(cat => {
+    index += `<div class="campaigns-index-group">${cat.name}</div>`;
+    cat.children.filter(id => byId[id]).forEach(id => {
+      index += indexBtn(byId[id], true);
+    });
   });
   index += '</nav>';
 
